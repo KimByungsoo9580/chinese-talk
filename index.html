@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대만 여행 중국어 회화</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f2f4a">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="대만 회화">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>
+/* 카카오톡 등 앱 내장 브라우저는 음성 인식/출력이 막혀 있어, 처음 열 때 한 번 외부 브라우저(크롬·사파리)로 넘긴다 */
+(function(){
+  function detect(ua,url){
+    var i={kakao:/KAKAOTALK/i.test(ua),line:/\bLine\//i.test(ua),naver:/NAVER\(inapp/i.test(ua),insta:/Instagram/i.test(ua),fb:/FBAN|FBAV|FB_IAB/i.test(ua),band:/\bBAND\//i.test(ua),daum:/DaumApps/i.test(ua),android:/android/i.test(ua),ios:/iphone|ipad|ipod/i.test(ua)};
+    i.wv=i.android&&/; wv\)/.test(ua);
+    i.inApp=!!(i.kakao||i.line||i.naver||i.insta||i.fb||i.band||i.daum||i.wv);
+    i.name=i.kakao?"카카오톡":i.line?"라인":i.naver?"네이버 앱":i.insta?"인스타그램":i.fb?"페이스북":i.band?"밴드":i.daum?"다음 앱":"앱";
+    var clean=url.replace(/[?&]openExternalBrowser=1/,"");
+    i.target=i.kakao?"kakaotalk://web/openExternal?url="+encodeURIComponent(clean)
+      :i.line?clean+(clean.indexOf("?")<0?"?":"&")+"openExternalBrowser=1"
+      :i.android?"intent://"+clean.replace(/^https?:\/\//,"")+"#Intent;scheme=https;package=com.android.chrome;end"
+      :"";
+    i.canOpen=!!i.target;
+    return i;
+  }
+  var info=detect(navigator.userAgent||"",location.href);
+  info.detect=detect;
+  info.open=function(){if(info.target)location.href=info.target};
+  window.jtInApp=info;
+  if(info.inApp&&info.canOpen&&/^https:/.test(location.href)){
+    var k="tw-ext-tried",tried=false;
+    try{tried=!!sessionStorage.getItem(k);sessionStorage.setItem(k,"1")}catch(e){}
+    if(!tried)info.open();
+  }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday learning, friendly and clear
+   IDEA a Taipei MRT route map of a first trip to Taiwan: each scene is a station on one lantern-red line
+   PICTURE the route band with 11 stations (done ones stamped with a score), then the live conversation
+   COLOUR white ground, harbour ink #0f2f4a, lantern red #e23b2e, warm tea panels; night #0b1a28
+   TYPE Noto Serif TC for titles + Noto Sans KR / TC for text and Chinese lines
+   LAYOUT title row, full-width route band, then chat (wide) + mission/phrase panel; phone stacks route, chat, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a28);--ink:light-dark(#0f2f4a,#eef3f8);--soft:light-dark(#5b6b7c,#9fb0c2);--red:light-dark(#e23b2e,#ff6b5c);--pan:light-dark(#fff3df,#16283b);--line:light-dark(#e6e1d6,#2a3f55);--me:light-dark(#0f2f4a,#2a5a85);--ok:light-dark(#1c8a5a,#4fd197)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{padding-bottom:env(safe-area-inset-bottom);background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Noto Sans TC","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
+.ja{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+header{padding:28px 0 8px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+h1{font:700 clamp(30px,4.4vw,46px)/1.05 "Noto Serif TC","Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--soft)}
+.hr{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.prog{font-weight:700;white-space:nowrap}
+.prog b{color:var(--red);font-size:28px}
+.warn{background:var(--pan);border-left:4px solid var(--red);padding:10px 14px;border-radius:8px;margin:8px 0;font-size:15px}
+.warn.inapp{font-size:16px;padding:14px 16px}
+.route{overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0 14px;margin:8px 0 18px}
+.track{display:grid;grid-template-columns:repeat(11,minmax(90px,1fr));position:relative;min-width:990px}
+.track::before{content:"";position:absolute;left:48px;right:48px;top:30px;height:10px;border-radius:5px;background:var(--red)}
+.st{scroll-snap-align:start;position:relative;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;padding:0 4px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px}
+.dot{width:46px;height:46px;border-radius:50%;background:var(--bg);border:6px solid var(--ink);display:grid;place-items:center;font:700 15px "Noto Sans KR";position:relative;z-index:1;transition:transform .2s}
+.st.done .dot{background:var(--ink);color:var(--bg);font-size:13px}
+.st.cur .dot{border-color:var(--red);transform:scale(1.15);box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 22%,transparent)}
+.st .k{font-weight:700;font-size:14px;line-height:1.2;text-align:center}
+.st .j{font-size:13px;color:var(--soft)}
+.main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:20px;padding-bottom:28px}
+.chat{border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;min-height:560px;overflow:hidden}
+.chead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--ink);color:var(--bg)}
+.chead h2{margin:0;font:700 20px/1.2 "Noto Serif TC","Noto Sans KR"}
+.chead small{display:block;opacity:.8;font-size:14px}
+.tg{display:flex;gap:6px;flex-wrap:wrap}
+.tg button{font:500 14px "Noto Sans KR";border-radius:99px;border:1px solid color-mix(in srgb,var(--bg) 50%,transparent);background:none;color:var(--bg);padding:6px 12px;min-height:36px;cursor:pointer}
+.tg button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;max-height:62vh;min-height:300px}
+.msg{max-width:85%;padding:12px 14px;border-radius:16px}
+.msg.ai{background:var(--pan);border-top-left-radius:4px;align-self:flex-start}
+.msg.me{background:var(--me);color:#fff;border-top-right-radius:4px;align-self:flex-end}
+.msg .t{font-size:20px;line-height:1.45}
+.msg .r{font-size:13px;color:var(--soft);margin-top:2px}
+.msg .tr{font-size:15px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.msg .who{font-size:13px;color:var(--soft);margin-bottom:2px}
+.msg .sim{font-size:13px;opacity:.85;margin-top:4px}
+.say{margin-left:8px;border:0;background:var(--ink);color:var(--bg);border-radius:99px;width:32px;height:32px;cursor:pointer;vertical-align:middle;font-size:13px;flex:none}
+.hide-r .r,.hide-t .tr{display:none}
+.sys{align-self:center;font-size:14px;color:var(--soft);text-align:center;max-width:90%}
+.sys.err{color:var(--red)}
+.typing{align-self:flex-start;color:var(--soft);font-size:14px}
+.hints{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 10px}
+.hint{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 12px;text-align:left;cursor:pointer;font:inherit;min-height:44px}
+.hint span{display:block;font-size:13px;color:var(--soft)}
+.talk{display:none;flex-direction:column;align-items:center;gap:8px;padding:16px 18px 10px;border-top:1px solid var(--line)}
+.voice .talk{display:flex}
+.voice .bar{display:none}
+.big{width:88px;height:88px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font:700 15px/1.2 "Noto Sans KR";cursor:pointer;box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 45%,transparent)}
+.big.on{background:var(--red);color:#fff;animation:pulse 1.4s infinite}
+.big[disabled]{opacity:.45;cursor:default;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 18px transparent}}
+.live{font:500 19px "Noto Sans TC";min-height:30px;text-align:center}
+.tip{font-size:14px;color:var(--soft);text-align:center;margin:0}
+.linkbtn{border:0;background:none;color:var(--soft);font:14px "Noto Sans KR";text-decoration:underline;cursor:pointer;min-height:36px}
+.bar{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+.bar input{flex:1 1 200px;font:16px "Noto Sans TC","Noto Sans KR";padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+.btn{font:700 15px "Noto Sans KR";border-radius:12px;border:0;padding:10px 16px;min-height:46px;cursor:pointer;background:var(--red);color:#fff;white-space:nowrap}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.dark.on{background:var(--red);color:#fff}
+.btn[disabled]{opacity:.45;cursor:default}
+.foot{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 14px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+aside{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--pan);border-radius:18px;padding:18px}
+.card h3{margin:0 0 10px;font:700 18px "Noto Serif TC","Noto Sans KR"}
+.mis{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mis li{display:flex;gap:10px;align-items:flex-start}
+.mis i{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;margin-top:1px}
+.mis li.ok i{background:var(--ok);border-color:var(--ok);color:#fff}
+.mis li.ok{color:var(--soft)}
+.role{font-size:14px;color:var(--soft);margin:0 0 10px}
+.phc{max-height:640px;overflow-y:auto;padding-right:4px}
+.ph{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.ph li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:start}
+.ph .use{border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer;padding:0}
+.ph .t{font-size:17px}.ph .r,.ph .k{font-size:13px;color:var(--soft)}
+.ph .n{font-size:13px;color:var(--soft);margin-right:6px}
+.ph .acts{display:flex;gap:6px;align-items:center}
+.rep{font:700 12px "Noto Sans KR";border-radius:99px;border:1.5px solid var(--ink);background:none;color:var(--ink);padding:0 10px;height:32px;cursor:pointer;white-space:nowrap}
+.rep.on{background:var(--red);border-color:var(--red);color:#fff}
+.badge{font:700 13px "Noto Sans KR";color:var(--ok);white-space:nowrap}
+.badge.lo{color:var(--red)}
+.notes{padding-bottom:40px}
+.notes h2{font:700 24px "Noto Serif TC","Noto Sans KR";margin:0 0 4px}
+.notes>p{margin:0 0 14px;color:var(--soft)}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.note{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.note .t{font-size:17px}.note .r,.note .w{font-size:13px;color:var(--soft)}
+.note .x{float:right;border:0;background:none;color:var(--soft);cursor:pointer;font-size:13px;min-height:32px}
+.empty{color:var(--soft);font-size:15px}
+.dlg{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:none;place-items:center;padding:16px;z-index:9}
+.dlg.open{display:grid}
+.box{background:var(--bg);color:var(--ink);border-radius:20px;max-width:640px;width:100%;max-height:90vh;overflow-y:auto;padding:24px}
+.box h2{margin:0 0 8px;font:700 26px "Noto Serif TC","Noto Sans KR"}
+.box h3{margin:18px 0 6px;font-size:17px}
+.score{display:flex;align-items:baseline;gap:10px;margin:8px 0 6px}
+.score b{font:700 clamp(48px,10vw,72px)/1 "Noto Serif TC";color:var(--red)}
+.fix{border-top:1px solid var(--line);padding:12px 0}
+.fix .you{text-decoration:line-through;color:var(--soft)}
+.fix .better{font-size:18px;font-weight:500}
+.fix .r{font-size:13px;color:var(--soft)}
+.fld{display:grid;gap:6px;margin:14px 0}
+.fld label{font-weight:700}
+.fld input[type=text],.fld input[type=password],.fld select{font:16px "Noto Sans KR";padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+.fld small{color:var(--soft);font-size:13px}
+.radio{display:flex;gap:10px;flex-wrap:wrap}
+.radio label{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:500}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.tabs button{font:700 15px "Noto Sans KR";border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 18px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px 18px 0}
+.dsteps button{font:500 13px/1.35 "Noto Sans KR";border:1.5px solid var(--line);background:var(--bg);color:var(--soft);border-radius:12px;padding:8px 6px;min-height:54px;cursor:pointer}
+.dsteps button b{display:block;font-size:15px;color:var(--ink)}
+.dsteps button[aria-pressed=true]{border-color:var(--red);background:var(--pan)}
+.dhelp{margin:10px 18px 0;font-size:14px;color:var(--soft)}
+.msg.mine{background:var(--me);color:#fff;align-self:flex-end;border-top-right-radius:4px}
+.msg.mine .r,.msg.mine .who{color:rgba(255,255,255,.78)}
+.msg.mine .tr{border-top-color:rgba(255,255,255,.35)}
+.msg.mine .say{background:#fff;color:#0f2f4a}
+.msg.now{outline:3px solid var(--red);outline-offset:2px}
+.msg .ask{font-size:18px;line-height:1.45}
+.dctl{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 18px 16px;border-top:1px solid var(--line)}
+.dctl .row{justify-content:center;margin-top:0}
+.dctl form{display:flex;gap:8px;width:100%;max-width:520px}
+.dctl input{flex:1;min-width:0;font:17px "Noto Sans TC","Noto Sans KR";padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.dres{text-align:center;font-size:15px}
+.dres b{font-size:22px;margin-right:6px}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.log{max-height:60vh;max-height:60dvh;min-height:260px}.chat{min-height:0}}
+@media(max-width:600px){.dsteps,.dctl{padding-left:12px;padding-right:12px}.dhelp{margin-left:12px;margin-right:12px}.dsteps button b{font-size:14px}}
+@media(max-width:600px){.track{grid-template-columns:repeat(11,84px);min-width:924px}.msg{max-width:94%}.msg .t{font-size:18px}.chead{padding:12px 14px}.log,.hints,.bar,.foot{padding-left:12px;padding-right:12px}}
+@media(prefers-reduced-motion:reduce){.dot{transition:none}.big.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>대만 여행 중국어 회화</h1>
+    <p>인사부터 야시장·버블티까지, 대만 여행에서 만나는 11개 장면을 중국어(대만 화어)로 듣고 말해 보세요.</p>
+  </div>
+  <div class="hr"><div class="prog" id="prog"></div><button class="btn" id="installBtn" type="button" hidden>앱 설치</button><button class="btn ghost" id="openSet" type="button">설정</button></div>
+</header>
+<div id="warns"></div>
+<nav class="route" aria-label="장면 노선도"><div class="track" id="track"></div></nav>
+<div class="tabs" role="group" aria-label="연습 방식">
+  <button type="button" id="tabChat" aria-pressed="true">대화 연습</button>
+  <button type="button" id="tabDrill" aria-pressed="false">대화문 역할 연습</button>
+</div>
+<div class="main">
+  <section class="chat" id="drill" hidden>
+    <div class="chead">
+      <div><h2 id="dTitle"></h2><small id="dSub"></small></div>
+      <div class="tg"><button id="dSwap" type="button" data-d="swap" aria-pressed="false">역할 바꾸기</button></div>
+    </div>
+    <div class="dsteps" id="dSteps"></div>
+    <p class="dhelp" id="dHelp"></p>
+    <div class="log" id="dLog" aria-live="polite"></div>
+    <div class="dctl" id="dCtl"></div>
+  </section>
+  <section class="chat" id="chat">
+    <div class="chead">
+      <div><h2 id="sTitle"></h2><small id="sSub"></small></div>
+      <div class="tg">
+        <button id="tV" type="button" aria-pressed="false">음성 대화</button>
+        <button id="tR" type="button" aria-pressed="true">병음</button>
+        <button id="tT" type="button" aria-pressed="true">번역</button>
+      </div>
+    </div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="hints" id="hints"></div>
+    <div class="talk">
+      <div class="live ja" id="live" aria-live="polite"></div>
+      <button type="button" class="big" id="bigMic">눌러서<br>말하기</button>
+      <p class="tip" id="tip"></p>
+      <p class="tip" id="caps"></p>
+      <button type="button" class="linkbtn" id="toType">키보드로 입력하기</button>
+    </div>
+    <form class="bar" id="form">
+      <button type="button" class="btn dark" id="mic">말하기</button>
+      <input id="inp" autocomplete="off" placeholder="중국어로 입력하세요 (예: 來觀光的。)" enterkeyhint="send" aria-label="내 대답">
+      <button class="btn" id="send">보내기</button>
+    </form>
+    <div class="foot">
+      <button class="btn ghost" id="hintBtn" type="button">힌트 보기</button>
+      <button class="btn ghost" id="skip" type="button">모범 답안 보고 넘어가기</button>
+      <button class="btn ghost" id="finish" type="button">피드백 받기</button>
+      <button class="btn ghost" id="reset" type="button">처음부터</button>
+    </div>
+  </section>
+  <aside>
+    <div class="card">
+      <h3>이번 장면 미션</h3>
+      <p class="role" id="role"></p>
+      <ul class="mis" id="mis"></ul>
+    </div>
+    <div class="card">
+      <h3>핵심 표현 10</h3>
+      <p class="role">▶로 듣고, "따라 말하기"로 발음이 얼마나 비슷한지 확인해 보세요.</p>
+      <div class="phc"><ul class="ph" id="ph"></ul></div>
+    </div>
+  </aside>
+</div>
+<section class="notes">
+  <h2>나의 표현 노트</h2>
+  <p>피드백에서 저장한 문장이 여기에 모입니다. 이 브라우저에만 저장됩니다.</p>
+  <div class="ngrid" id="notes"></div>
+</section>
+</div>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box" id="rep"></div></div>
+<div class="dlg" id="setDlg" role="dialog" aria-modal="true" aria-labelledby="setT"><div class="box">
+  <h2 id="setT">설정</h2>
+  <div class="fld">
+    <label>대화 모드</label>
+    <div class="radio">
+      <label><input type="radio" name="mode" value="practice" id="mP"> 연습 모드 (키 필요 없음)</label>
+      <label><input type="radio" name="mode" value="ai" id="mA"> AI 자유 대화 (API 키 필요)</label>
+    </div>
+    <small>연습 모드는 정해진 대본으로 대화하고, 내 말이 모범 답안과 얼마나 비슷한지 점수를 매깁니다. AI 자유 대화는 Claude가 상대 역할을 맡아 자유롭게 대답하고 피드백합니다.</small>
+  </div>
+  <div class="fld" id="keyFld">
+    <label for="key">Anthropic API 키</label>
+    <input type="password" id="key" autocomplete="off" placeholder="sk-ant-로 시작하는 키">
+    <small>키는 이 브라우저(localStorage)에만 저장되고 api.anthropic.com으로만 보내집니다. 다른 사람과 같이 쓰는 PC라면 사용 후 "키 지우기"를 눌러 주세요. 사용한 만큼 요금이 청구됩니다.</small>
+  </div>
+  <div class="fld">
+    <label for="model">AI 모델</label>
+    <input type="text" id="model" autocomplete="off">
+  </div>
+  <div class="fld">
+    <label for="voice">중국어 목소리</label>
+    <select id="voice"></select>
+    <small id="voiceNote"></small>
+  </div>
+  <div class="fld">
+    <label for="rate">읽기 속도 <span id="rateV"></span></label>
+    <input type="range" id="rate" min="0.6" max="1.2" step="0.05">
+  </div>
+  <div class="row">
+    <button class="btn" id="saveSet" type="button">저장</button>
+    <button class="btn ghost" id="testVoice" type="button">목소리 들어 보기</button>
+    <button class="btn ghost" id="clearKey" type="button">키 지우기</button>
+    <button class="btn ghost" id="closeSet" type="button">닫기</button>
+  </div>
+</div></div>
+
+<script>
+{
+const SC=[
+{ko:"기본 인사",ja:"打招呼",role:"숙소에서 만난 대만 여행자",me:"처음 대만에 온 한국인",
+ mis:["인사하기","이름과 국적 소개하기","작별 인사하기"],
+ ph:[["你好！","Nǐ hǎo!","안녕하세요!"],["我是韓國人。","Wǒ shì Hánguó rén.","저는 한국인이에요."],["我叫金敏俊。","Wǒ jiào Jīn Mǐnjùn.","저는 김민준이라고 해요."],["很高興認識你。","Hěn gāoxìng rènshi nǐ.","만나서 반가워요."],["謝謝！","Xièxie!","고마워요!"],["不客氣。","Bú kèqi.","천만에요."],["不好意思。","Bù hǎoyìsi.","실례합니다 / 죄송해요."],["對不起。","Duìbuqǐ.","미안해요."],["我的中文不太好。","Wǒ de Zhōngwén bú tài hǎo.","제 중국어가 서툴러요."],["再見！","Zàijiàn!","안녕히 가세요!"]],
+ turns:[
+  {ai:["你好！","Nǐ hǎo!","안녕하세요!"],ok:[0],m:[0]},
+  {ai:["你是哪裡人？","Nǐ shì nǎlǐ rén?","어디서 오셨어요?"],ok:[1],m:[1]},
+  {ai:["你叫什麼名字？","Nǐ jiào shénme míngzi?","이름이 뭐예요?"],ok:[2],m:[1]},
+  {ai:["我叫小林，很高興認識你！","Wǒ jiào Xiǎolín, hěn gāoxìng rènshi nǐ!","저는 샤오린이에요, 반가워요!"],ok:[3],m:[]},
+  {ai:["你的中文很好喔！","Nǐ de Zhōngwén hěn hǎo o!","중국어 잘하시네요!"],ok:[8,4],m:[]},
+  {ai:["我要走了，再見！","Wǒ yào zǒu le, zàijiàn!","저 이제 갈게요, 안녕!"],ok:[9],m:[2]}],
+ end:["再見！一路順風！","Zàijiàn! Yílù shùnfēng!","안녕히 가세요! 즐거운 여행 되세요!"]},
+{ko:"입국심사",ja:"入境審查",role:"공항 입국심사관",me:"방금 도착한 관광객",
+ mis:["방문 목적 말하기","체류 기간 말하기","묵을 숙소 말하기"],
+ ph:[["來觀光的。","Lái guānguāng de.","관광하러 왔어요."],["住五天。","Zhù wǔ tiān.","5일 머물러요."],["住在台北的飯店。","Zhù zài Táiběi de fàndiàn.","타이베이의 호텔에 묵어요."],["我一個人。","Wǒ yí ge rén.","혼자예요."],["跟朋友一起來的。","Gēn péngyou yìqǐ lái de.","친구와 같이 왔어요."],["我從韓國來。","Wǒ cóng Hánguó lái.","한국에서 왔어요."],["好，在這裡。","Hǎo, zài zhèlǐ.","네, 여기 있어요."],["我有回程機票。","Wǒ yǒu huíchéng jīpiào.","돌아가는 항공권 있어요."],["第一次來台灣。","Dì-yī cì lái Táiwān.","대만은 처음이에요."],["請再說一次。","Qǐng zài shuō yí cì.","한 번 더 말씀해 주세요."]],
+ turns:[
+  {ai:["你好，請給我看你的護照。","Nǐ hǎo, qǐng gěi wǒ kàn nǐ de hùzhào.","안녕하세요, 여권을 보여 주세요."],ok:[6],m:[]},
+  {ai:["你來台灣做什麼？","Nǐ lái Táiwān zuò shénme?","대만에 뭐 하러 왔어요?"],ok:[0],m:[0]},
+  {ai:["要待幾天？","Yào dāi jǐ tiān?","며칠 있을 거예요?"],ok:[1],m:[1]},
+  {ai:["住在哪裡？","Zhù zài nǎlǐ?","어디에 묵어요?"],ok:[2],m:[2]}],
+ end:["好，沒問題。歡迎來台灣！","Hǎo, méi wèntí. Huānyíng lái Táiwān!","네, 됐습니다. 대만에 오신 걸 환영해요!"]},
+{ko:"MRT 카드",ja:"捷運站",role:"MRT역 안내데스크 직원",me:"교통카드가 필요한 여행자",
+ mis:["이지카드(悠遊卡) 사기","충전하기","목적지 가는 법 묻기"],
+ ph:[["我想買悠遊卡。","Wǒ xiǎng mǎi Yōuyóukǎ.","이지카드를 사고 싶어요."],["我要加值五百塊。","Wǒ yào jiāzhí wǔbǎi kuài.","500위안 충전할게요."],["到台北車站要怎麼去？","Dào Táiběi Chēzhàn yào zěnme qù?","타이베이역까지 어떻게 가요?"],["要換車嗎？","Yào huàn chē ma?","갈아타야 해요?"],["多少錢？","Duōshǎo qián?","얼마예요?"],["往淡水是哪一邊？","Wǎng Dànshuǐ shì nǎ yì biān?","단수이 방향은 어느 쪽이에요?"],["要坐幾站？","Yào zuò jǐ zhàn?","몇 정거장 가요?"],["請問廁所在哪裡？","Qǐngwèn cèsuǒ zài nǎlǐ?","화장실이 어디예요?"],["可以用信用卡嗎？","Kěyǐ yòng xìnyòngkǎ ma?","신용카드 돼요?"],["謝謝你。","Xièxie nǐ.","고마워요."]],
+ turns:[
+  {ai:["你好，需要幫忙嗎？","Nǐ hǎo, xūyào bāngmáng ma?","안녕하세요, 도와드릴까요?"],ok:[0],m:[0]},
+  {ai:["一張一百塊。要加值多少？","Yì zhāng yìbǎi kuài. Yào jiāzhí duōshǎo?","한 장에 100위안이에요. 얼마 충전할까요?"],ok:[1],m:[1]},
+  {ai:["好了。還有問題嗎？","Hǎo le. Hái yǒu wèntí ma?","다 됐어요. 다른 질문 있으세요?"],ok:[2],m:[2]},
+  {ai:["坐紅線，不用換車。","Zuò hóng xiàn, bú yòng huàn chē.","빨간 노선 타면 돼요, 갈아탈 필요 없어요."],ok:[9,6],m:[]}],
+ end:["不客氣，慢走！","Bú kèqi, màn zǒu!","천만에요, 조심히 가세요!"]},
+{ko:"호텔 체크인",ja:"飯店",role:"호텔 프런트 직원",me:"예약한 투숙객",
+ mis:["예약자 이름 말하기","체크아웃 시간 묻기","짐 보관 부탁하기"],
+ ph:[["我有訂房，我姓金。","Wǒ yǒu dìngfáng, wǒ xìng Jīn.","예약했어요, 김이에요."],["幾點退房？","Jǐ diǎn tuìfáng?","체크아웃은 몇 시예요?"],["可以寄放行李嗎？","Kěyǐ jìfàng xíngli ma?","짐 맡길 수 있나요?"],["這是我的護照。","Zhè shì wǒ de hùzhào.","제 여권이에요."],["住三個晚上。","Zhù sān ge wǎnshang.","3박이에요."],["早餐幾點開始？","Zǎocān jǐ diǎn kāishǐ?","아침은 몇 시부터예요?"],["Wi-Fi密碼是什麼？","Wi-Fi mìmǎ shì shénme?","와이파이 비밀번호가 뭐예요?"],["房間在幾樓？","Fángjiān zài jǐ lóu?","방은 몇 층이에요?"],["請再給我一條毛巾。","Qǐng zài gěi wǒ yì tiáo máojīn.","수건 하나 더 주세요."],["附近有便利商店嗎？","Fùjìn yǒu biànlì shāngdiàn ma?","근처에 편의점 있어요?"]],
+ turns:[
+  {ai:["歡迎光臨，請問要入住嗎？","Huānyíng guānglín, qǐngwèn yào rùzhù ma?","어서 오세요, 체크인하시나요?"],ok:[0],m:[0]},
+  {ai:["金先生，請給我看護照。","Jīn xiānsheng, qǐng gěi wǒ kàn hùzhào.","김 선생님, 여권 보여 주세요."],ok:[3],m:[]},
+  {ai:["謝謝。您的房間在八樓。","Xièxie. Nín de fángjiān zài bā lóu.","감사합니다. 방은 8층이에요."],ok:[1],m:[1]},
+  {ai:["十一點退房。","Shíyī diǎn tuìfáng.","11시 체크아웃이에요."],ok:[2],m:[2]}],
+ end:["可以，我們幫您保管。請好好休息。","Kěyǐ, wǒmen bāng nín bǎoguǎn. Qǐng hǎohǎo xiūxi.","네, 맡아 드릴게요. 편히 쉬세요."]},
+{ko:"길 묻기",ja:"問路",role:"친절한 행인",me:"길을 잃은 여행자",
+ mis:["말 걸기","가고 싶은 곳 묻기","걸어서 얼마나 걸리는지 묻고 인사하기"],
+ ph:[["不好意思，捷運站在哪裡？","Bù hǎoyìsi, jiéyùn zhàn zài nǎlǐ?","실례합니다, MRT역이 어디예요?"],["走路要幾分鐘？","Zǒulù yào jǐ fēnzhōng?","걸어서 몇 분이에요?"],["謝謝你！","Xièxie nǐ!","감사합니다!"],["這附近有廁所嗎？","Zhè fùjìn yǒu cèsuǒ ma?","이 근처에 화장실 있어요?"],["一直走嗎？","Yìzhí zǒu ma?","쭉 가면 돼요?"],["右轉還是左轉？","Yòu zhuǎn háishì zuǒ zhuǎn?","오른쪽이에요, 왼쪽이에요?"],["可以在地圖上告訴我嗎？","Kěyǐ zài dìtú shàng gàosu wǒ ma?","지도로 알려 주실래요?"],["請說慢一點。","Qǐng shuō màn yìdiǎn.","천천히 말해 주세요."],["這裡是哪裡？","Zhèlǐ shì nǎlǐ?","여기가 어디예요?"],["我迷路了。","Wǒ mílù le.","길을 잃었어요."]],
+ turns:[
+  {ai:["你好，怎麼了？","Nǐ hǎo, zěnme le?","네, 무슨 일이세요?"],ok:[0],m:[0,1]},
+  {ai:["捷運站嗎？往前走，第二個路口右轉。","Jiéyùn zhàn ma? Wǎng qián zǒu, dì-èr ge lùkǒu yòu zhuǎn.","MRT역이요? 앞으로 가다가 두 번째 골목에서 우회전하세요."],ok:[1],m:[]},
+  {ai:["大概五分鐘。","Dàgài wǔ fēnzhōng.","5분쯤이요."],ok:[2],m:[2]}],
+ end:["不客氣，小心喔！","Bú kèqi, xiǎoxīn o!","천만에요, 조심히 가세요!"]},
+{ko:"편의점",ja:"便利商店",role:"편의점 점원",me:"도시락을 사는 손님",
+ mis:["데우기에 답하기","봉투 필요 여부 답하기","이지카드 결제 묻기"],
+ ph:[["好，麻煩你。","Hǎo, máfan nǐ.","네, 부탁해요."],["不用，謝謝。","Bú yòng, xièxie.","괜찮아요, 고마워요."],["不用袋子。","Bú yòng dàizi.","봉투는 필요 없어요."],["我要一個袋子。","Wǒ yào yí ge dàizi.","봉투 하나 주세요."],["可以用悠遊卡嗎？","Kěyǐ yòng Yōuyóukǎ ma?","이지카드 돼요?"],["請給我筷子。","Qǐng gěi wǒ kuàizi.","젓가락 주세요."],["也請給我湯匙。","Yě qǐng gěi wǒ tāngchí.","숟가락도 주세요."],["不用發票。","Bú yòng fāpiào.","영수증은 필요 없어요."],["ATM在哪裡？","ATM zài nǎlǐ?","ATM 어디 있어요?"],["我要這個。","Wǒ yào zhège.","이거 주세요."]],
+ turns:[
+  {ai:["歡迎光臨！這個要微波嗎？","Huānyíng guānglín! Zhège yào wēibō ma?","어서 오세요! 이거 데워 드릴까요?"],ok:[0,1],m:[0]},
+  {ai:["需要袋子嗎？","Xūyào dàizi ma?","봉투 필요하세요?"],ok:[2,3],m:[1]},
+  {ai:["需要筷子嗎？","Xūyào kuàizi ma?","젓가락 필요하세요?"],ok:[0,1,5],m:[]},
+  {ai:["一共八十五塊。","Yígòng bāshíwǔ kuài.","모두 85위안이에요."],ok:[4],m:[2]}],
+ end:["可以，請刷這裡。","Kěyǐ, qǐng shuā zhèlǐ.","네, 여기 대 주세요."]},
+{ko:"야시장",ja:"夜市",role:"야시장 노점 사장님",me:"야시장 구경 온 여행자",
+ mis:["이게 뭔지 묻기","가격 묻고 주문하기","맵기 말하기"],
+ ph:[["這是什麼？","Zhè shì shénme?","이건 뭐예요?"],["一份多少錢？","Yí fèn duōshǎo qián?","1인분에 얼마예요?"],["我要一份雞排。","Wǒ yào yí fèn jīpái.","지파이 하나 주세요."],["不要辣。","Bú yào là.","안 맵게 해 주세요."],["小辣就好。","Xiǎo là jiù hǎo.","조금만 맵게요."],["可以幫我切嗎？","Kěyǐ bāng wǒ qiē ma?","잘라 주실 수 있어요?"],["我要外帶。","Wǒ yào wàidài.","포장할게요."],["有什麼推薦？","Yǒu shénme tuījiàn?","추천할 거 있어요?"],["好吃！","Hǎochī!","맛있어요!"],["可以拍照嗎？","Kěyǐ pāizhào ma?","사진 찍어도 돼요?"]],
+ turns:[
+  {ai:["來喔！要吃什麼？","Lái o! Yào chī shénme?","어서 와요! 뭐 드실래요?"],ok:[0,7],m:[0]},
+  {ai:["這是雞排，很好吃喔！","Zhè shì jīpái, hěn hǎochī o!","지파이예요, 맛있어요!"],ok:[1],m:[]},
+  {ai:["一份八十塊。","Yí fèn bāshí kuài.","하나에 80위안이에요."],ok:[2],m:[1]},
+  {ai:["要辣嗎？","Yào là ma?","맵게 할까요?"],ok:[3,4],m:[2]}],
+ end:["好，馬上好！","Hǎo, mǎshàng hǎo!","네, 금방 돼요!"]},
+{ko:"버블티 가게",ja:"飲料店",role:"음료 가게 점원",me:"버블티를 사는 손님",
+ mis:["음료 주문하기","당도 말하기","얼음 양 말하기"],
+ ph:[["我要一杯珍珠奶茶。","Wǒ yào yì bēi zhēnzhū nǎichá.","버블밀크티 한 잔 주세요."],["半糖。","Bàn táng.","당도 절반이요."],["微糖。","Wēi táng.","당도 조금만요."],["少冰。","Shǎo bīng.","얼음 적게요."],["去冰。","Qù bīng.","얼음 빼 주세요."],["熱的。","Rè de.","따뜻한 걸로요."],["大杯。","Dà bēi.","큰 컵으로요."],["有什麼推薦？","Yǒu shénme tuījiàn?","추천 메뉴 있어요?"],["不用吸管。","Bú yòng xīguǎn.","빨대는 필요 없어요."],["要袋子，謝謝。","Yào dàizi, xièxie.","봉투 주세요, 고마워요."]],
+ turns:[
+  {ai:["你好，要喝什麼？","Nǐ hǎo, yào hē shénme?","안녕하세요, 뭐 드시겠어요?"],ok:[0],m:[0]},
+  {ai:["大杯還是中杯？","Dà bēi háishì zhōng bēi?","큰 컵이요, 중간 컵이요?"],ok:[6],m:[]},
+  {ai:["甜度呢？","Tiándù ne?","당도는요?"],ok:[1,2],m:[1]},
+  {ai:["冰塊呢？","Bīngkuài ne?","얼음은요?"],ok:[3,4,5],m:[2]}],
+ end:["好的，一共六十五塊。","Hǎo de, yígòng liùshíwǔ kuài.","네, 모두 65위안이에요."]},
+{ko:"식당",ja:"餐廳",role:"샤오롱바오 식당 직원",me:"배고픈 손님",
+ mis:["인원수 말하기","추천 메뉴 묻기","주문하기"],
+ ph:[["兩位。","Liǎng wèi.","두 명이요."],["有什麼推薦的？","Yǒu shénme tuījiàn de?","추천 메뉴 뭐예요?"],["我要一籠小籠包。","Wǒ yào yì lóng xiǎolóngbāo.","샤오롱바오 한 판 주세요."],["有韓文菜單嗎？","Yǒu Hánwén càidān ma?","한국어 메뉴 있어요?"],["要等多久？","Yào děng duōjiǔ?","얼마나 기다려요?"],["這個辣嗎？","Zhège là ma?","이거 매워요?"],["請給我一碗白飯。","Qǐng gěi wǒ yì wǎn báifàn.","밥 한 공기 주세요."],["請給我水。","Qǐng gěi wǒ shuǐ.","물 주세요."],["買單。","Mǎidān.","계산할게요."],["很好吃，謝謝！","Hěn hǎochī, xièxie!","맛있었어요, 고마워요!"]],
+ turns:[
+  {ai:["歡迎光臨！請問幾位？","Huānyíng guānglín! Qǐngwèn jǐ wèi?","어서 오세요! 몇 분이세요?"],ok:[0],m:[0]},
+  {ai:["這邊請。這是菜單，要點什麼？","Zhè biān qǐng. Zhè shì càidān, yào diǎn shénme?","이쪽으로 오세요. 메뉴판이에요, 뭐 드시겠어요?"],ok:[1,3],m:[1]},
+  {ai:["我們的小籠包很有名。","Wǒmen de xiǎolóngbāo hěn yǒumíng.","저희 샤오롱바오가 유명해요."],ok:[2],m:[2]},
+  {ai:["還需要什麼嗎？","Hái xūyào shénme ma?","더 필요한 거 있으세요?"],ok:[7,6],m:[]}],
+ end:["好的，請稍等。","Hǎo de, qǐng shāo děng.","네, 잠시만 기다려 주세요."]},
+{ko:"택시",ja:"計程車",role:"택시 기사",me:"택시에 탄 승객",
+ mis:["목적지 말하기","걸리는 시간 묻기","내릴 곳에서 세워 달라고 하기"],
+ ph:[["請到台北101。","Qǐng dào Táiběi Yī-líng-yī.","타이베이101로 가 주세요."],["請到這個地址。","Qǐng dào zhège dìzhǐ.","이 주소로 가 주세요."],["可以開後車廂嗎？","Kěyǐ kāi hòuchēxiāng ma?","트렁크 열어 주실래요?"],["要多久？","Yào duōjiǔ?","얼마나 걸려요?"],["我在趕時間。","Wǒ zài gǎn shíjiān.","급해요."],["在前面的紅綠燈下車。","Zài qiánmiàn de hónglǜdēng xià chē.","앞 신호등에서 내릴게요."],["請在這裡停。","Qǐng zài zhèlǐ tíng.","여기서 세워 주세요."],["多少錢？","Duōshǎo qián?","얼마예요?"],["可以用悠遊卡嗎？","Kěyǐ yòng Yōuyóukǎ ma?","이지카드 돼요?"],["請給我收據。","Qǐng gěi wǒ shōujù.","영수증 주세요."]],
+ turns:[
+  {ai:["你好，要去哪裡？","Nǐ hǎo, yào qù nǎlǐ?","안녕하세요, 어디 가세요?"],ok:[0,1],m:[0]},
+  {ai:["好的。現在有點塞車。","Hǎo de. Xiànzài yǒudiǎn sāichē.","네. 지금 좀 막혀요."],ok:[3],m:[1]},
+  {ai:["大概二十分鐘。快到了。","Dàgài èrshí fēnzhōng. Kuài dào le.","20분쯤이요. 거의 다 왔어요."],ok:[6,5],m:[2]},
+  {ai:["到了，一共兩百塊。","Dào le, yígòng liǎngbǎi kuài.","도착했어요, 모두 200위안이에요."],ok:[8,9],m:[]}],
+ end:["可以。謝謝，慢走！","Kěyǐ. Xièxie, màn zǒu!","됩니다. 감사합니다, 조심히 가세요!"]},
+{ko:"관광지 매표소",ja:"觀光景點",role:"전망대 매표소 직원",me:"관광 온 여행자",
+ mis:["입장권 사기","몇 시까지 여는지 묻기","사진 찍어 달라고 부탁하기"],
+ ph:[["兩張全票。","Liǎng zhāng quán piào.","성인 두 장이요."],["有學生票嗎？","Yǒu xuéshēng piào ma?","학생표 있어요?"],["開到幾點？","Kāi dào jǐ diǎn?","몇 시까지 열어요?"],["入口在哪裡？","Rùkǒu zài nǎlǐ?","입구가 어디예요?"],["有韓文的簡介嗎？","Yǒu Hánwén de jiǎnjiè ma?","한국어 안내서 있어요?"],["這裡可以拍照嗎？","Zhèlǐ kěyǐ pāizhào ma?","여기서 사진 찍어도 돼요?"],["可以幫我們拍照嗎？","Kěyǐ bāng wǒmen pāizhào ma?","사진 좀 찍어 주실래요?"],["按這裡就好。","Àn zhèlǐ jiù hǎo.","여기 누르시면 돼요."],["再拍一張，拜託。","Zài pāi yì zhāng, bàituō.","한 장 더 부탁해요."],["可以刷卡嗎？","Kěyǐ shuākǎ ma?","카드 결제 돼요?"]],
+ turns:[
+  {ai:["你好，請問要幾張票？","Nǐ hǎo, qǐngwèn yào jǐ zhāng piào?","안녕하세요, 표 몇 장 드릴까요?"],ok:[0],m:[0]},
+  {ai:["一共一千兩百塊。","Yígòng yìqiān liǎngbǎi kuài.","모두 1200위안이에요."],ok:[9],m:[]},
+  {ai:["可以。還有問題嗎？","Kěyǐ. Hái yǒu wèntí ma?","네. 더 궁금한 거 있으세요?"],ok:[2],m:[1]},
+  {ai:["開到晚上十點。","Kāi dào wǎnshang shí diǎn.","밤 10시까지 열어요."],ok:[6],m:[2]},
+  {ai:["好啊！一、二、三！","Hǎo a! Yī, èr, sān!","좋아요! 하나, 둘, 셋!"],ok:[8,["謝謝！","Xièxie!","고마워요!"]],m:[]}],
+ end:["不客氣，祝你玩得愉快！","Bú kèqi, zhù nǐ wán de yúkuài!","천만에요, 즐거운 시간 보내세요!"]}
+];
+
+const NSC=SC.length,PASS=0.6,GOOD=0.85,API_URL="https://api.anthropic.com/v1/messages",DEFAULT_MODEL="claude-opus-5-5";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cfg=Object.assign({mode:"practice",key:"",model:DEFAULT_MODEL,voice:"",rate:0.85},store.get("tww-cfg",{}));
+let scores=store.get("tww-scores",{});
+let notes=store.get("tww-notes",[]);
+let view=Object.assign({r:true,t:true,v:false,tab:"chat"},store.get("tww-view",{}));
+let phScore=store.get("tww-ph",{});
+let st=null,busy=false,rec=null,recKind="",voices=[];
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+const TTS="speechSynthesis" in window;
+
+/* ---------- text matching ---------- */
+/* 음성 인식이 간체로 주는 경우를 위해 자주 나오는 글자를 번체로 맞춘다 */
+const S2T={"们":"們","这":"這","个":"個","么":"麼","吗":"嗎","谢":"謝","见":"見","没":"沒","对":"對","请":"請","说":"說","钱":"錢","几":"幾","点":"點","车":"車","边":"邊","厕":"廁","饭":"飯","护":"護","观":"觀","机":"機","来":"來","时":"時","间":"間","买":"買","单":"單","汤":"湯","鸡":"雞","热":"熱","还":"還","门":"門","问":"問","兴":"興","认":"認","识":"識","韩":"韓","国":"國","话":"話","帮":"幫","张":"張","学":"學","简":"簡","发":"發","里":"裡","转":"轉","图":"圖","诉":"訴","离":"離","远":"遠","厅":"廳","笼":"籠","饮":"飲","后":"後","厢":"廂","赶":"趕","红":"紅","绿":"綠","灯":"燈","据":"據","开":"開","换":"換","块":"塊","游":"遊","订":"訂","层":"層","楼":"樓","条":"條","处":"處","两":"兩","钟":"鐘","湾":"灣","线":"線","种":"種","东":"東","吃":"吃","喝":"喝","饱":"飽","辣":"辣","样":"樣","应":"應","该":"該","从":"從","岁":"歲","场":"場","尔":"爾","迎":"迎","欢":"歡","临":"臨","刚":"剛","剧":"劇","乐":"樂","决":"決","务":"務","员":"員","码":"碼","密":"密","币":"幣","货":"貨","卖":"賣","价":"價","贵":"貴","便":"便","宜":"宜","广":"廣","际":"際","场":"場","览":"覽","馆":"館","车":"車","站":"站","运":"運","捷":"捷","计":"計","程":"程","请":"請","证":"證","签":"簽","济":"濟","实":"實","听":"聽","读":"讀","写":"寫","语":"語","汉":"漢","华":"華","台":"台","币":"幣","双":"雙","边":"邊","头":"頭","饿":"餓","渴":"渴","冻":"凍","刷":"刷","卡":"卡","迷":"迷","丢":"丟","钥":"鑰","匙":"匙","吸":"吸","管":"管","杯":"杯","糖":"糖","冰":"冰","外":"外","带":"帶","内":"內","菜":"菜","碗":"碗","筷":"筷","袋":"袋","票":"票","全":"全","张":"張","拍":"拍","照":"照","按":"按","愉":"愉","快":"快","玩":"玩","祝":"祝"};
+const ZD="零一二三四五六七八九";
+/* 숫자를 중국어 읽기로 바꿔 "500"과 "五百", "101"과 "一百零一"을 같게 본다 */
+function zhNum(n){
+  n=+n;if(!isFinite(n)||n>99999)return String(n);if(n<10)return ZD[n];
+  const u=["","十","百","千","萬"];let s="",zero=false,d=String(n).split("").map(Number),L=d.length;
+  d.forEach((x,i)=>{const p=L-1-i;if(x===0){zero=true;return}if(zero&&s)s+="零";zero=false;s+=(x===1&&p===1&&i===0?"":ZD[x])+u[p]});
+  return s;
+}
+function norm(s){
+  return String(s||"").normalize("NFKC").replace(/[一-鿿]/g,c=>S2T[c]||c).replace(/\d+/g,zhNum)
+    .normalize("NFD").replace(/[̀-ͯ]/g,"")
+    .replace(/[\s、。，．,.!?！？・「」『』（）()〜~：:；;"'“”…—-]/g,"").replace(/[兩俩]/g,"二").toLowerCase();
+}
+function lev(a,b){
+  const m=a.length,n=b.length;if(!m)return n;if(!n)return m;
+  let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}
+  return p[n];
+}
+function sim(said,cand){
+  const s=norm(said);if(!s)return 0;
+  return Math.max(...[cand[0],cand[1]].map(x=>{const t=norm(x);return t?1-lev(s,t)/Math.max(s.length,t.length):0}));
+}
+function best(said,cands){let b={sim:-1,c:cands[0]};for(const c of cands){const v=sim(said,c);if(v>b.sim)b={sim:v,c}}return b}
+const pct=v=>Math.round(Math.max(0,v)*100);
+
+/* ---------- speech out ---------- */
+const IS_ANDROID=/android/i.test(navigator.userAgent),IS_IOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const NO_JA_HELP=IS_ANDROID?"휴대폰에 중국어(대만) 음성 데이터가 없어요. 갤럭시는 설정 > 일반 > 글자 읽어주기(텍스트 음성 변환)에서 기본 엔진을 'Google 음성 인식 및 합성'으로 고르고, 옆의 톱니바퀴 > 음성 데이터 설치 > 중국어(대만) 또는 중국어(중국)를 내려받은 뒤 이 페이지를 새로고침해 주세요."
+  :IS_IOS?"중국어 목소리가 없어요. 설정 > 손쉬운 사용 > 읽기 및 말하기 > 음성 > 중국어(대만)에서 목소리를 내려받은 뒤 새로고침해 주세요."
+  :"중국어 목소리가 없어요. Windows 설정 > 시간 및 언어 > 음성 > 음성 추가에서 중국어(번체, 대만)를 설치하거나 크롬을 사용해 주세요.";
+let allVoices=[],curU=null,ttsState="대기",ttsErr="",lastRecEnd=0,unlocked=false;
+/* 대만(zh-TW) 목소리를 먼저, 그다음 표준 중국어, 광둥어는 맨 뒤 */
+const tw=v=>(/TW|Hant|臺灣|台灣|Taiwan/i.test(v.lang+v.name)?3:/HK|yue|Cantonese|粵/i.test(v.lang+v.name)?0:/CN|Hans|cmn/i.test(v.lang)?2:1);
+function loadVoices(){
+  if(!TTS)return;
+  allVoices=speechSynthesis.getVoices();
+  voices=allVoices.filter(v=>/^(zh|cmn)([-_]|$)/i.test(v.lang)).sort((a,b)=>tw(b)-tw(a));
+  $("voice").innerHTML=voices.length?voices.map(v=>`<option value="${esc(v.name)}">${esc(v.name)}${v.localService?"":" (온라인)"}</option>`).join(""):`<option value="">중국어 목소리 없음</option>`;
+  const v=pickVoice();if(v)$("voice").value=v.name;
+  renderDiag();renderWarn();renderLog();
+}
+function pickVoice(){
+  return voices.find(v=>v.name===cfg.voice)||voices.find(v=>tw(v)===3&&/google/i.test(v.name))||voices.find(v=>tw(v)===3)||voices.find(v=>tw(v)===2&&/google/i.test(v.name))||voices[0]||null;
+}
+function renderDiag(){
+  const v=pickVoice();
+  $("voiceNote").textContent=(voices.length?"Google 國語(臺灣)처럼 대만 목소리를 고르면 가장 자연스러워요. ":NO_JA_HELP+" ")+
+    `[진단] 전체 목소리 ${allVoices.length}개 · 중국어 ${voices.length}개 · 사용: ${v?v.name+" ("+v.lang+")":"없음(기기 기본 목소리)"} · 상태: ${ttsState}${ttsErr?" · 마지막 오류: "+ttsErr:""}`;
+}
+/* 휴대폰 브라우저는 첫 터치 전에는 소리를 막으므로, 첫 터치 때 무음으로 한 번 재생해 둔다 */
+function unlockTTS(){
+  if(unlocked||!TTS)return;unlocked=true;
+  try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;u.lang="zh-TW";speechSynthesis.speak(u)}catch(e){}
+}
+function speak(text,onEnd){
+  /* onEnd: 다 읽은 뒤(또는 실패 시) 한 번 부른다. 안드로이드에서 끝 신호가 안 올 때를 대비해 예상 시간 뒤에도 부른다. */
+  let fired=false,ft=0;const fire=()=>{if(fired)return;fired=true;clearTimeout(ft);if(onEnd)onEnd()};
+  if(!TTS||!text){if(onEnd)setTimeout(fire,600);return}
+  const run=()=>{
+    try{
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang=(pickVoice()||{}).lang||"zh-TW";u.rate=+cfg.rate||0.85;u.volume=1;
+      const v=pickVoice();if(v)u.voice=v;
+      u.onstart=()=>{ttsState="재생 중";ttsErr="";renderDiag()};
+      u.onend=()=>{ttsState="재생 완료";renderDiag();fire()};
+      u.onerror=e=>{
+        if(e.error==="interrupted"||e.error==="canceled"){fired=true;clearTimeout(ft);return}
+        setTimeout(fire,300);
+        ttsState="실패";ttsErr=e.error||"알 수 없음";renderDiag();
+        tell(e.error==="not-allowed"?"소리 재생이 막혔어요. 화면을 한 번 누른 뒤 ▶를 다시 눌러 주세요.":e.error==="synthesis-unavailable"||e.error==="language-unavailable"||e.error==="voice-unavailable"?"중국어 음성을 쓸 수 없어요. 설정 화면의 안내를 확인해 주세요.":"음성 재생 오류("+ttsErr+"). ▶를 다시 눌러 주세요.");
+      };
+      curU=u; /* 안드로이드 크롬은 참조가 없으면 재생 도중 끊길 수 있다 */
+      ttsState="준비";speechSynthesis.speak(u);
+      if(speechSynthesis.paused)speechSynthesis.resume();
+      if(onEnd)ft=setTimeout(fire,2500+text.length*260/(+cfg.rate||0.9));
+    }catch(e){ttsState="실패";ttsErr=String(e&&e.message||e);renderDiag();fire()}
+  };
+  /* 안드로이드 크롬은 cancel() 직후의 speak()를 버리는 경우가 있어 잠깐 기다린다.
+     음성 인식이 막 끝났을 때도 마이크가 오디오를 놓을 때까지 기다린다. */
+  const busyNow=speechSynthesis.speaking||speechSynthesis.pending;
+  if(busyNow)speechSynthesis.cancel();
+  const wait=Math.max(busyNow?250:0,Date.now()-lastRecEnd<800?500:0);
+  if(wait)setTimeout(run,wait);else run();
+}
+function stopSpeak(){try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}}
+
+/* ---------- speech in ---------- */
+function listen(onText,onDone){
+  const r=new SR();r.lang="zh-TW";r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+  let fin="",mid="",err="";
+  r.onresult=e=>{mid="";for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript;else mid+=x[0].transcript}onText((fin+mid).trim())};
+  r.onerror=e=>{err=e.error};
+  r.onend=()=>{rec=null;recKind="";lastRecEnd=Date.now();onDone((fin+mid).trim(),err);renderMic()};
+  r.start();rec=r;
+}
+function micMsg(err){
+  return err==="not-allowed"||err==="service-not-allowed"?"마이크가 막혀 있어요. 주소창 왼쪽 아이콘에서 마이크를 허용해 주세요. (파일을 직접 열었다면 start.bat으로 실행해 주세요)"
+   :err==="no-speech"?"소리가 들리지 않았어요. 다시 눌러 말해 주세요."
+   :err==="audio-capture"?"마이크를 찾지 못했어요. 마이크 연결을 확인해 주세요."
+   :err==="network"?"음성 인식 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요."
+   :err==="language-not-supported"?"중국어(대만) 음성 인식을 쓸 수 없어요. Google 앱 > 설정 > 음성에서 中文(台灣)을 추가해 주세요."
+   :err?"음성 인식 오류("+err+"). 다시 눌러 주세요.":"";
+}
+function renderMic(){
+  const on=!!rec;
+  $("bigMic").classList.toggle("on",on&&recKind==="talk");$("bigMic").innerHTML=on&&recKind==="talk"?"듣는 중…<br>멈추기":"눌러서<br>말하기";
+  $("mic").classList.toggle("on",on&&recKind==="type");$("mic").textContent=on&&recKind==="type"?"멈추기":"말하기";
+  const dm=$("dMic");if(dm){const o=on&&recKind==="drill";dm.classList.toggle("on",o);dm.innerHTML=o?"듣는 중…<br>멈추기":dm.dataset.label||"눌러서<br>말하기"}
+  document.querySelectorAll(".rep").forEach(b=>{const on2=on&&recKind==="ph"+b.dataset.rep;b.classList.toggle("on",on2);b.textContent=on2?"듣는 중":"따라 말하기"});
+}
+function startRec(kind,onText,onDone){
+  if(rec){rec.stop();return false}
+  if(!SR){tell("이 브라우저는 음성 인식을 지원하지 않아요. 크롬이나 엣지를 사용해 주세요.");return false}
+  stopSpeak();recKind=kind;
+  try{listen(onText,onDone)}catch(e){recKind="";tell("음성 인식을 시작하지 못했어요. 다시 눌러 주세요.");return false}
+  renderMic();return true;
+}
+function tell(msg){$("live").textContent=msg;if(!view.v){$("inp").value="";$("inp").placeholder=msg}}
+
+/* ---------- state ---------- */
+function fresh(i){const s=SC[i],o=s.turns[0].ai;return{cur:i,mode:cfg.mode,log:[{who:"ai",ja:o[0],kana:o[1],ko:o[2]}],done:[],hints:[],ended:false,step:0,res:[],fails:0}}
+function save(){store.set("tww-state",{...st,log:st.log.filter(m=>!m.tmp)});store.set("tww-scores",scores);store.set("tww-notes",notes);store.set("tww-view",view);store.set("tww-ph",phScore)}
+function cands(t){const s=SC[st.cur];return t.ok.map(o=>Array.isArray(o)?o:s.ph[o])}
+
+/* ---------- render ---------- */
+function inAppHtml(){
+  const ia=window.jtInApp;if(!ia||!ia.inApp)return "";
+  const how=ia.ios?"오른쪽 아래(또는 위)의 공유·더보기 버튼에서 'Safari로 열기'를 누르거나, 주소를 복사해 사파리에 붙여 넣으세요."
+    :"오른쪽 위 ⋮ 메뉴에서 '다른 브라우저로 열기'를 누르거나, 주소를 복사해 크롬에 붙여 넣으세요.";
+  return `<div class="warn inapp"><b>${esc(ia.name)} 안의 브라우저에서는 말하기·듣기가 되지 않아요.</b><br>${ia.canOpen?"아래 버튼을 눌러 "+(ia.ios?"사파리":"크롬")+"에서 열어 주세요. ":""}${esc(how)}
+<div class="row" style="margin-top:10px">${ia.canOpen?`<button class="btn" id="openExt" type="button">${ia.ios?"사파리로":"크롬으로"} 열기</button>`:""}<button class="btn ghost" id="copyUrl" type="button">주소 복사</button></div><div class="tip" id="copyMsg" style="text-align:left;margin-top:6px"></div></div>`;
+}
+function copyUrl(){
+  const url=location.href.replace(/[?&]openExternalBrowser=1/,""),ok=()=>{$("copyMsg").textContent="복사했어요. "+((window.jtInApp||{}).ios?"사파리":"크롬")+" 주소창에 붙여 넣으세요."};
+  const fallback=()=>{const t=document.createElement("textarea");t.value=url;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();let done=false;try{done=document.execCommand("copy")}catch(e){}t.remove();if(done)ok();else $("copyMsg").textContent="복사하지 못했어요. 이 주소를 길게 눌러 복사하세요: "+url};
+  try{navigator.clipboard.writeText(url).then(ok,fallback)}catch(e){fallback()}
+}
+function renderWarn(){
+  const w=[],ia=window.jtInApp||{};
+  if(location.protocol==="file:")w.push("파일을 직접 열었어요. 마이크가 막히거나 매번 허용을 물을 수 있어요. 같은 폴더의 start.bat으로 실행하는 것을 권장해요.");
+  if(!SR&&!ia.inApp)w.push("이 브라우저는 음성 인식(말하기)을 지원하지 않아요. 크롬이나 엣지에서 열어 주세요. 키보드 입력과 듣기는 사용할 수 있어요.");
+  if(TTS&&allVoices.length&&!voices.length)w.push(NO_JA_HELP);
+  if(!TTS)w.push("이 브라우저는 읽어 주기(음성 출력)를 지원하지 않아요. 크롬이나 사파리에서 열어 주세요.");
+  if(cfg.mode==="ai"&&!cfg.key)w.push("AI 자유 대화 모드에는 API 키가 필요해요. 설정에서 키를 넣거나 연습 모드로 바꿔 주세요.");
+  const keep=$("copyMsg")?$("copyMsg").textContent:"";
+  $("warns").innerHTML=inAppHtml()+w.map(x=>`<div class="warn">${esc(x)}</div>`).join("");
+  if(keep&&$("copyMsg"))$("copyMsg").textContent=keep;
+}
+function renderRoute(){
+  $("track").innerHTML=SC.map((s,i)=>{const sc=scores[i];return `<button class="st${sc!=null?" done":""}${st.cur===i?" cur":""}" data-i="${i}" aria-current="${st.cur===i}"><span class="dot">${sc!=null?esc(sc):i+1}</span><span class="k">${esc(s.ko)}</span><span class="j ja">${esc(s.ja)}</span></button>`}).join("");
+  $("prog").innerHTML=`<b>${Object.keys(scores).length}</b> / ${NSC} 장면 완료`;
+}
+function renderSide(){
+  const s=SC[st.cur],ps=phScore[st.cur]||{};
+  $("sTitle").textContent=`${st.cur+1}. ${s.ko} · ${s.ja}`;
+  $("sSub").textContent=`${st.mode==="ai"?"AI 자유 대화":"연습 모드"} · 상대: ${s.role} / 나: ${s.me}`;
+  $("role").textContent="미션 3개를 대화로 해결하면 장면이 끝나요.";
+  $("mis").innerHTML=s.mis.map((m,i)=>`<li class="${st.done.includes(i+1)?"ok":""}"><i>${st.done.includes(i+1)?"✓":i+1}</i><span>${esc(m)}</span></li>`).join("");
+  $("ph").innerHTML=s.ph.map((p,i)=>`<li><button class="use" data-h="${esc(p[0])}"><div class="t ja"><span class="n">${i+1}</span>${esc(p[0])}</div><div class="r">${esc(p[1])}</div><div class="k">${esc(p[2])}</div></button><div class="acts"><button class="say" data-say="${esc(p[0])}" aria-label="듣기">▶</button></div><div class="acts" style="grid-column:1/-1">${SR?`<button class="rep" data-rep="${i}">따라 말하기</button>`:""}${ps[i]!=null?`<span class="badge${ps[i]<PASS*100?" lo":""}">${ps[i]}% 일치</span>`:""}</div></li>`).join("");
+  renderMic();
+}
+function msgHtml(m){
+  if(m.who==="me")return `<div class="msg me"><div class="t ja">${esc(m.ja)}</div>${m.sim!=null?`<div class="sim">모범 답안과 ${pct(m.sim)}% 일치</div>`:""}</div>`;
+  if(m.who==="sys")return `<div class="sys${m.err?" err":""}">${esc(m.ja)}</div>`;
+  return `<div class="msg ai"><div class="who">${esc(SC[st.cur].role)}</div><div class="t ja">${esc(m.ja)}<button class="say" data-say="${esc(m.ja)}" aria-label="듣기">▶</button></div><div class="r">${esc(m.kana)}</div><div class="tr">${esc(m.ko)}</div></div>`;
+}
+function renderLog(){
+  if(!st)return;
+  const L=$("log");
+  L.innerHTML=st.log.map(msgHtml).join("")+(busy?`<div class="typing">${esc(SC[st.cur].role)}가 답하는 중…</div>`:"");
+  L.scrollTop=L.scrollHeight;
+  const c=$("chat");c.classList.toggle("hide-r",!view.r);c.classList.toggle("hide-t",!view.t);c.classList.toggle("voice",!!view.v);
+  $("tR").setAttribute("aria-pressed",view.r);$("tT").setAttribute("aria-pressed",view.t);$("tV").setAttribute("aria-pressed",!!view.v);
+  const needKey=st.mode==="ai"&&!cfg.key;
+  $("send").disabled=busy||st.ended||needKey;
+  $("bigMic").disabled=(busy||st.ended||needKey)&&!rec;
+  $("skip").hidden=st.mode!=="practice";$("skip").disabled=st.ended;
+  $("finish").disabled=busy||(st.mode==="practice"?st.res.length===0:st.log.filter(m=>m.who==="me").length===0);
+  $("mic").hidden=!SR;
+  $("tip").textContent=!SR?"이 브라우저는 음성 인식을 지원하지 않아요. 크롬이나 엣지에서 열어 주세요.":needKey?"AI 자유 대화에는 API 키가 필요해요. 위의 설정을 눌러 주세요.":st.ended?"장면 완료! 아래에서 피드백을 받아 보세요.":busy?"상대가 대답을 준비하고 있어요…":"버튼을 누르고 중국어로 말하세요. 말이 끝나면 자동으로 보내고, 상대의 대답을 읽어 줘요.";
+  const v=pickVoice();
+  $("caps").textContent=`음성 인식 ${SR?"○":"×"} · 중국어 목소리 ${v?"○ ("+v.name+")":"×"} · ${st.mode==="ai"?"AI 자유 대화":"연습 모드"}`;
+}
+function renderHints(show){
+  $("hints").innerHTML=show&&st.hints.length?st.hints.map(h=>`<button class="hint" data-h="${esc(h.ja)}"><b class="ja">${esc(h.ja)}</b><span>${esc(h.kana)} · ${esc(h.ko)}</span></button>`).join(""):"";
+}
+function renderNotes(){
+  $("notes").innerHTML=notes.length?notes.map((n,i)=>`<div class="note"><button class="x" data-del="${i}" aria-label="삭제">삭제</button><div class="t ja">${esc(n.ja)} <button class="say" data-say="${esc(n.ja)}" aria-label="듣기">▶</button></div><div class="r">${esc(n.kana)}</div><div class="w">${esc(n.why)}</div></div>`).join(""):`<p class="empty">아직 저장한 표현이 없어요. 장면을 마치고 피드백에서 "노트에 저장"을 눌러 보세요.</p>`;
+}
+function all(){renderWarn();renderRoute();renderSide();renderLog();renderNotes();renderDrill();save()}
+
+/* ---------- practice mode ---------- */
+function aiSay(line){st.log.push({who:"ai",ja:line[0],kana:line[1],ko:line[2]});if(view.v)speak(line[0])}
+function advance(){
+  const s=SC[st.cur];st.step++;st.fails=0;st.hints=[];renderHints(false);
+  if(st.step<s.turns.length)aiSay(s.turns[st.step].ai);
+  else{aiSay(s.end);st.ended=true;st.log.push({who:"sys",ja:"장면 완료! '피드백 받기'를 눌러 결과를 확인해 보세요."})}
+}
+function practiceAnswer(text){
+  const t=SC[st.cur].turns[st.step],c=cands(t),b=best(text,c);
+  st.log.push({who:"me",ja:text,sim:b.sim});
+  if(b.sim>=PASS){
+    st.res.push({said:text,want:b.c,sim:b.sim});
+    for(const m of t.m)if(!st.done.includes(m+1))st.done.push(m+1);
+    advance();
+  }else{
+    st.fails++;
+    st.hints=c.map(x=>({ja:x[0],kana:x[1],ko:x[2]}));renderHints(true);
+    st.log.push({who:"sys",ja:st.fails>=2?"아직 조금 달라요. 아래 모범 답안을 ▶처럼 눌러 들어 보고 따라 말하거나, '모범 답안 보고 넘어가기'를 눌러 주세요.":"조금 달라요. 아래 힌트 중 하나를 말해 보세요.",tmp:true});
+  }
+  all();
+}
+function skip(){
+  if(st.mode!=="practice"||st.ended)return;
+  const c=cands(SC[st.cur].turns[st.step]);
+  st.res.push({said:"",want:c[0],sim:0});
+  st.log.push({who:"sys",ja:"모범 답안: "+c[0][0]+" ("+c[0][2]+")"});
+  advance();all();
+}
+function practiceReport(){
+  const r=st.res,avg=r.length?r.reduce((a,x)=>a+x.sim,0)/r.length:0,sc=pct(avg),goodN=r.filter(x=>x.sim>=GOOD).length;
+  return{score:sc,summary:sc>=85?"아주 잘했어요! 실제 여행에서도 충분히 통할 거예요.":sc>=65?"뜻은 잘 전달됐어요. 조금 다른 문장만 다시 연습해 봐요.":"모범 답안을 여러 번 듣고 따라 말해 보세요. 핵심 표현의 '따라 말하기'도 도움이 돼요.",
+    good:goodN?[`${r.length}문장 중 ${goodN}문장을 모범 답안과 거의 똑같이 말했어요.`]:[],
+    fixes:r.filter(x=>x.sim<GOOD).map(x=>({you:x.said||"(건너뜀)",better:x.want[0],kana:x.want[1],why:x.said?`모범 답안과 ${pct(x.sim)}% 일치해요. ${x.want[2]}`:`이렇게 말하면 돼요: ${x.want[2]}`})),
+    next:"핵심 표현 중 아직 점수가 없는 문장을 '따라 말하기'로 연습해 보세요."};
+}
+
+/* ---------- AI mode (Claude API) ---------- */
+const TURN_SCHEMA={type:"object",additionalProperties:false,required:["ja","kana","ko","done","hints","end"],properties:{
+  ja:{type:"string"},kana:{type:"string"},ko:{type:"string"},done:{type:"array",items:{type:"integer"}},
+  hints:{type:"array",items:{type:"object",additionalProperties:false,required:["ja","kana","ko"],properties:{ja:{type:"string"},kana:{type:"string"},ko:{type:"string"}}}},
+  end:{type:"boolean"}}};
+const REP_SCHEMA={type:"object",additionalProperties:false,required:["score","summary","good","fixes","next"],properties:{
+  score:{type:"integer"},summary:{type:"string"},good:{type:"array",items:{type:"string"}},
+  fixes:{type:"array",items:{type:"object",additionalProperties:false,required:["you","better","kana","why"],properties:{you:{type:"string"},better:{type:"string"},kana:{type:"string"},why:{type:"string"}}}},
+  next:{type:"string"}}};
+async function callClaude(system,user,schema){
+  const model=(cfg.model||DEFAULT_MODEL).trim();
+  const fb=/^claude-(opus-5-5|fable-5-[12]|sonnet-5-5)$/.test(model);
+  const body={model,max_tokens:8000,system,messages:[{role:"user",content:user}],output_config:{effort:"low",format:{type:"json_schema",schema}}};
+  const headers={"content-type":"application/json","x-api-key":cfg.key,"anthropic-version":"2026-10-21","anthropic-dangerous-direct-browser-access":"true"};
+  if(fb){body.fallbacks="default";headers["anthropic-beta"]="server-side-fallback-2026-07-01"}
+  let res;
+  try{res=await fetch(API_URL,{method:"POST",headers,body:JSON.stringify(body)})}catch(e){throw{kind:"network"}}
+  if(!res.ok){let msg="";try{const j=await res.json();msg=(j.error&&j.error.message)||""}catch(e){}throw{kind:"http",status:res.status,message:msg}}
+  const data=await res.json();
+  if(data.stop_reason==="refusal")throw{kind:"refusal"};
+  const text=(data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("");
+  try{return JSON.parse(text)}catch(e){throw{kind:"parse"}}
+}
+function apiErr(e){
+  if(!e||!e.kind)return "응답을 받지 못했어요. 다시 시도해 주세요.";
+  if(e.kind==="network")return "API에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.";
+  if(e.kind==="refusal")return "AI가 이 요청에 답하지 않았어요. 다르게 말해 보세요.";
+  if(e.kind==="parse")return "AI 응답을 읽지 못했어요. 다시 보내 주세요.";
+  return e.status===401?"API 키가 올바르지 않아요. 설정에서 확인해 주세요.":e.status===429?"요청이 많아요. 잠시 후 다시 시도해 주세요.":e.status===529||e.status>=500?"API 서버가 바빠요. 잠시 후 다시 시도해 주세요.":`API 오류(${e.status}) ${e.message||""}`.trim();
+}
+function transcript(){const s=SC[st.cur];return st.log.filter(m=>m.who!=="sys").map(m=>(m.who==="ai"?`${s.role}: `:"학습자: ")+m.ja).join("\n")}
+async function aiAnswer(text){
+  const s=SC[st.cur];
+  st.log.push({who:"me",ja:text});busy=true;renderHints(false);renderLog();
+  const system=`너는 대만 여행을 준비하는 한국인 초급 학습자(TOCFL 입문~A1)와 중국어 회화 롤플레이를 한다.
+언어: 대만에서 쓰는 화어(台灣華語). 반드시 번체자(正體字)와 대만식 어휘(捷運, 悠遊卡, 便利商店, 計程車, 飯店, 發票, 外帶, 買單 등)를 쓴다. 간체자는 쓰지 않는다.
+장면: ${s.ko} (${s.ja}). 너의 역할: ${s.role}. 학습자의 역할: ${s.me}.
+학습자의 미션: ${s.mis.map((m,i)=>`${i+1}) ${m}`).join(" ")}
+학습자가 연습 중인 표현: ${s.ph.map(p=>p[0]).join(" / ")}
+규칙:
+- 학습자의 말은 음성 인식으로 들어올 수 있어 간체자·병음·한국어가 섞이거나 글자가 틀릴 수 있다. 소리 나는 대로 적힌 것으로 보고 뜻을 짐작해 답한다.
+- 역할에 맞는 친절하고 자연스러운 대만식 중국어로 1~2문장만 짧게 답한다. 초급자가 아는 쉬운 단어를 쓴다.
+- 대화 중에는 틀린 것을 교정하지 않는다. 학습자가 이해하지 못하면 더 쉬운 중국어로 다시 말한다.
+- 아직 하지 않은 미션으로 자연스럽게 유도한다. done에는 지금까지 해결된 미션 번호를 누적으로 넣고, 세 미션이 모두 끝나면 정중하게 마무리하며 end를 true로 한다.
+- ja에는 너의 대사(번체 중국어), kana에는 ja 전체의 한어병음(성조 부호 포함, 단어 단위 띄어쓰기), ko에는 자연스러운 한국어 번역, hints에는 학습자가 다음에 말할 수 있는 쉬운 중국어 2개(같은 형식)를 넣는다.`;
+  try{
+    const r=await callClaude(system,`지금까지의 대화:\n${transcript()}\n\n다음 대사를 만들어 줘.`,TURN_SCHEMA);
+    st.log.push({who:"ai",ja:String(r.ja||""),kana:String(r.kana||""),ko:String(r.ko||"")});
+    st.done=(Array.isArray(r.done)?r.done:[]).map(Number).filter(n=>n>=1&&n<=3);
+    st.hints=(Array.isArray(r.hints)?r.hints:[]).slice(0,3).map(h=>({ja:String(h.ja||""),kana:String(h.kana||""),ko:String(h.ko||"")}));
+    if(r.end||st.done.length>=3){st.ended=true;st.log.push({who:"sys",ja:"미션 완료! '피드백 받기'를 눌러 결과를 확인해 보세요."})}
+    if(view.v&&r.ja)speak(String(r.ja));
+  }catch(e){st.log.pop();if(!view.v)$("inp").value=text;st.log.push({who:"sys",ja:apiErr(e),err:true,tmp:true})}
+  busy=false;$("live").textContent="";all();
+}
+async function aiReport(){
+  const s=SC[st.cur];
+  const system=`한국인 중국어 초급 학습자(TOCFL 입문~A1)의 대만 여행 회화를 평가하는 선생님이다. 학습자의 문장만 평가해 한국어로 피드백한다. 한국인이 자주 틀리는 점(어순, 양사 個/杯/張/份, 了·的 사용, 嗎 의문문, 是 남용, 대만식 어휘와 대륙식 어휘의 차이)을 특히 본다. 성조는 글자로 판단할 수 없으니 표기만 본다. 간체로 썼으면 번체로 바꿔 보여 준다. 칭찬은 구체적으로, 교정은 꼭 필요한 것만(최대 4개). 학습자가 한국어를 썼다면 중국어로 어떻게 말하는지 교정에 넣는다. score는 0~100 정수, better는 대만식 번체 중국어, kana는 better의 한어병음(성조 부호 포함)이다.`;
+  const r=await callClaude(system,`장면: ${s.ko}, 상대: ${s.role}\n미션: ${s.mis.join(", ")}\n대화:\n${transcript()}`,REP_SCHEMA);
+  return{score:Math.max(0,Math.min(100,parseInt(r.score)||0)),summary:String(r.summary||""),good:(r.good||[]).map(String),fixes:(r.fixes||[]).map(f=>({you:String(f.you||""),better:String(f.better||""),kana:String(f.kana||""),why:String(f.why||"")})),next:String(r.next||"")};
+}
+
+/* ---------- shared flow ---------- */
+function answer(text){
+  text=String(text||"").trim();if(!text||busy||st.ended)return;
+  if(st.mode==="ai"){if(!cfg.key){openSet();return}aiAnswer(text)}else practiceAnswer(text);
+}
+async function finish(){
+  if(busy)return;
+  const s=SC[st.cur];
+  $("rep").innerHTML=`<h2>피드백 만드는 중…</h2><p>대화를 읽고 있어요.</p>`;$("dlg").classList.add("open");
+  let r;
+  try{
+    if(st.mode==="ai"){busy=true;renderLog();r=await aiReport()}else r=practiceReport();
+  }catch(e){busy=false;$("rep").innerHTML=`<h2>피드백을 받지 못했어요</h2><p>${esc(apiErr(e))}</p><button class="btn ghost" id="close">닫기</button>`;renderLog();return}
+  busy=false;scores[st.cur]=r.score;
+  $("rep").innerHTML=`<h2>${esc(s.ko)} 피드백</h2>
+<div class="score"><b>${r.score}</b><span>/ 100점</span></div>
+<p>${esc(r.summary)}</p>
+${r.good.length?`<h3>잘한 점</h3><ul>${r.good.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>`:""}
+<h3>다시 연습하면 좋은 문장</h3>
+${r.fixes.length?r.fixes.map((f,i)=>`<div class="fix"><div class="you ja">${esc(f.you)}</div><div class="better ja">${esc(f.better)} <button class="say" data-say="${esc(f.better)}" aria-label="듣기">▶</button></div><div class="r">${esc(f.kana)}</div><div>${esc(f.why)}</div><button class="btn ghost" data-note="${i}" style="margin-top:8px">노트에 저장</button></div>`).join(""):`<p class="empty">고칠 문장이 없어요. 훌륭해요!</p>`}
+${r.next?`<h3>다음 연습</h3><p>${esc(r.next)}</p>`:""}
+<div class="row"><button class="btn" id="goNext">${st.cur<NSC-1?"다음 장면으로":"처음 장면으로"}</button><button class="btn ghost" id="again">이 장면 다시 하기</button><button class="btn ghost" id="close">닫기</button></div>`;
+  $("rep").dataset.fixes=JSON.stringify(r.fixes);
+  all();
+}
+function go(i){if(rec)rec.abort();stopSpeak();st=fresh(i);drClear(1);renderHints(false);$("live").textContent="";all();$("dlg").classList.remove("open");if(view.v&&view.tab!=="drill")speak(st.log[0].ja)}
+
+/* ---------- dialogue role practice (대화문 역할 연습) ---------- */
+/* 장면 대본(상대 대사 + 모범 답안 + 마지막 인사)을 하나의 대화문으로 보고 3단계로 연습한다.
+   1 듣기: 전체를 차례로 읽어 준다. 2 따라 말하기: 내 차례에 모범 문장을 들려주고 따라 말한다.
+   3 외워서 말하기: 내 대사는 한국어 뜻만 보여 주고 중국어로 말하게 한다. 역할을 바꿔 상대 역할도 연습할 수 있다. */
+let drBest=store.get("tww-drill",{});
+let dr={stage:1,swap:false,idx:-1,res:[],phase:"",said:"",sim:null,top:0,hint:false,msg:"",playing:false,score:0,tok:0};
+const DR_STAGES=[["듣기","대화 전체 듣기"],["따라 말하기","모범 문장 따라 하기"],["외워서 말하기","뜻만 보고 말하기"]];
+const DR_HELP=["대화 전체를 들으며 흐름을 익혀요. '전체 듣기'를 누르거나 문장마다 ▶를 눌러 보세요.",
+  "상대가 말하고 나면 내 차례에 모범 문장이 나와요. 듣고 그대로 따라 말하세요. 60% 이상 비슷하면 다음으로 넘어가요.",
+  "이번엔 내 대사의 중국어가 숨겨져요. 한국어 뜻만 보고 중국어로 말해 보세요. 막히면 '힌트 보기'를 누르세요."];
+function drClear(stage){
+  dr.tok++;if(rec&&recKind==="drill")rec.abort();stopSpeak();
+  Object.assign(dr,{stage:stage||dr.stage,idx:-1,res:[],phase:"",said:"",sim:null,top:0,hint:false,msg:"",playing:false});
+}
+function drLines(){
+  const s=SC[st.cur],L=[];
+  for(const t of s.turns){L.push([1,t.ai]);const o=t.ok[0];L.push([0,Array.isArray(o)?o:s.ph[o]])}
+  L.push([1,s.end]);
+  return L.map(([staff,l])=>({mine:dr.swap?!!staff:!staff,who:staff?s.role:s.me,ja:l[0],kana:l[1],ko:l[2]}));
+}
+function drLineHtml(x,i){
+  const cur=dr.stage>1&&i===dr.idx&&dr.phase!=="done",now=cur||(dr.stage===1&&dr.playing&&i===dr.idx);
+  const hide=dr.stage===3&&x.mine&&cur&&dr.phase!=="judged"&&!dr.hint;
+  const body=hide?`<div class="ask">「${esc(x.ko)}」</div><div class="r">중국어로 말해 보세요</div>`
+    :`<div class="t ja">${esc(x.ja)}<button class="say" data-say="${esc(x.ja)}" aria-label="듣기">▶</button></div><div class="r">${esc(x.kana)}</div><div class="tr">${esc(x.ko)}</div>`;
+  const r=cur&&dr.phase==="judged"?{said:dr.said,sim:dr.sim}:dr.res[i];
+  const extra=x.mine&&r?`<div class="sim">${r.said?`내 말: <span class="ja">${esc(r.said)}</span> · ${pct(r.sim)}% 일치`:"건너뜀"}</div>`:"";
+  return `<div class="msg ${x.mine?"mine":"ai"}${now?" now":""}"><div class="who">${esc(x.who)}${x.mine?" (나)":""}</div>${body}${extra}</div>`;
+}
+function drCtl(){
+  const recOn=rec&&recKind==="drill";
+  const mic=label=>SR?`<button type="button" class="big${recOn?" on":""}" id="dMic" data-d="mic" data-label="${label}">${recOn?"듣는 중…<br>멈추기":label}</button>`:"";
+  const typeF=`<form id="dForm"><input id="dInp" autocomplete="off" placeholder="${SR?"또는 중국어로 입력":"중국어로 입력하세요"}" aria-label="내 대사"><button class="btn">보내기</button></form>`;
+  const msg=dr.msg?`<p class="tip">${esc(dr.msg)}</p>`:"";
+  const B=(d,t,cls="btn ghost",n="")=>`<button type="button" class="${cls}" data-d="${d}"${n?` data-n="${n}"`:""}>${t}</button>`;
+  if(dr.stage===1)return `<div class="row">${dr.playing?B("stop","■ 멈추기","btn dark"):B("play","▶ 전체 듣기","btn")}${B("stage","2단계: 따라 말하기 →","btn ghost",2)}</div>`;
+  if(dr.phase==="")return `<div class="row">${B("start","시작하기","btn")}</div>`;
+  if(dr.phase==="them")return `<p class="tip">상대가 말하는 중…</p><div class="row">${B("themNext","기다리지 않고 넘어가기")}</div>`;
+  if(dr.phase==="wait")return `<div class="live ja" id="dLive"></div>${mic("눌러서<br>말하기")}${msg}<div class="row">${dr.stage===3&&!dr.hint?B("hint","힌트 보기"):""}${dr.stage===2?B("model","▶ 다시 듣기"):""}${B("skip","넘어가기")}</div>${typeF}`;
+  if(dr.phase==="judged"){
+    const ok=dr.sim>=PASS;
+    return `<div class="dres">${ok?`<b class="badge">${pct(dr.sim)}%</b>좋아요! 다음으로 넘어가요.`:`<b class="badge lo">${pct(dr.sim)}%</b>조금 달라요. 모범 문장을 듣고 다시 말해 보세요.`}</div>`+
+      (ok?`<div class="row">${B("next","다음 →","btn")}</div>`:`<div class="live ja" id="dLive"></div>${mic("다시<br>말하기")}${msg}<div class="row">${B("model","▶ 모범 문장 듣기")}${B("next","넘어가기")}</div>${typeF}`);
+  }
+  return `<div class="row">${B("again","다시 하기","btn")}${dr.stage<3?B("stage",`${dr.stage+1}단계로 →`,"btn ghost",dr.stage+1):B("swap2","역할 바꿔서 하기")}${B("scene","다음 장면 →")}</div>`;
+}
+function renderDrill(){
+  const on=view.tab==="drill";
+  $("chat").hidden=on;$("drill").hidden=!on;
+  $("tabChat").setAttribute("aria-pressed",!on);$("tabDrill").setAttribute("aria-pressed",on);
+  if(!on)return;
+  const s=SC[st.cur],L=drLines(),b=drBest[st.cur]||{};
+  $("dTitle").textContent=`${st.cur+1}. ${s.ko} · ${s.ja}`;
+  $("dSub").textContent=`대화문 역할 연습 · 나: ${dr.swap?s.role:s.me} / 상대: ${dr.swap?s.me:s.role}`;
+  $("dSwap").setAttribute("aria-pressed",dr.swap);
+  $("dSteps").innerHTML=DR_STAGES.map((x,i)=>{const k="s"+(i+1)+(dr.swap?"b":"");return `<button type="button" data-d="stage" data-n="${i+1}" aria-pressed="${dr.stage===i+1}"><b>${i+1}. ${x[0]}</b>${b[k]!=null?`<span class="badge${b[k]<PASS*100?" lo":""}">최고 ${b[k]}점</span>`:esc(x[1])}</button>`}).join("");
+  $("dHelp").textContent=DR_HELP[dr.stage-1];
+  const shown=dr.stage===1||dr.phase==="done"?L:L.slice(0,dr.idx+1);
+  const D=$("dLog");
+  D.innerHTML=shown.map(drLineHtml).join("")
+    +(dr.stage>1&&dr.phase===""?`<div class="sys">'시작하기'를 누르면 ${L[0].mine?"내가 먼저 말하는 차례로 시작해요.":"상대가 먼저 말해요. 내 차례가 되면 말해 주세요."}</div>`:"")
+    +(dr.phase==="done"?`<div class="sys"><b>대화 완료! ${dr.score}점</b><br>${dr.score>=85?"아주 자연스러웠어요.":dr.score>=60?"잘했어요. 점수가 낮은 문장만 다시 연습해 봐요.":"모범 문장을 여러 번 듣고 다시 해 봐요."}</div>`:"");
+  const n=D.querySelector(".now");
+  if(dr.stage===1){if(n)D.scrollTop=n.offsetTop-D.offsetTop-20;else if(!dr.playing)D.scrollTop=0}else D.scrollTop=D.scrollHeight;
+  $("dCtl").innerHTML=drCtl();
+}
+function drPlayAll(){
+  const L=drLines(),tok=++dr.tok;dr.playing=true;
+  const nx=i=>{if(tok!==dr.tok)return;if(i>=L.length){dr.playing=false;dr.idx=-1;renderDrill();return}dr.idx=i;renderDrill();speak(L[i].ja,()=>setTimeout(()=>nx(i+1),350))};
+  nx(0);
+}
+function drStep(){
+  const L=drLines(),tok=++dr.tok;dr.msg="";
+  if(dr.idx>=L.length){drDone();return}
+  const x=L[dr.idx];
+  if(!x.mine){dr.phase="them";renderDrill();speak(x.ja,()=>setTimeout(()=>{if(tok!==dr.tok)return;dr.idx++;drStep()},300));return}
+  Object.assign(dr,{phase:"wait",said:"",sim:null,top:0,hint:false});renderDrill();
+  if(dr.stage===2)speak(x.ja);
+}
+function drNext(){
+  const x=drLines()[dr.idx];
+  if(x&&x.mine)dr.res[dr.idx]=dr.said?{said:dr.said,sim:dr.top}:{said:"",sim:0};
+  dr.idx++;drStep();
+}
+function drAnswer(text){
+  text=String(text||"").trim();if(!text)return;
+  const x=drLines()[dr.idx];if(!x||!x.mine||(dr.phase!=="wait"&&dr.phase!=="judged"))return;
+  const v=sim(text,[x.ja,x.kana]);
+  Object.assign(dr,{said:text,sim:v,top:Math.max(dr.top,v),phase:"judged",msg:""});renderDrill();
+  if(v>=PASS){const tok=dr.tok;setTimeout(()=>{if(tok===dr.tok&&dr.phase==="judged")drNext()},1500)}
+}
+function drDone(){
+  const m=drLines().map((x,i)=>x.mine?(dr.res[i]?dr.res[i].sim:0):null).filter(v=>v!=null);
+  dr.phase="done";dr.score=pct(m.reduce((a,v)=>a+v,0)/Math.max(1,m.length));
+  const k="s"+dr.stage+(dr.swap?"b":""),b=drBest[st.cur]=drBest[st.cur]||{};
+  if(b[k]==null||dr.score>b[k])b[k]=dr.score;
+  store.set("tww-drill",drBest);renderDrill();
+}
+function drMic(){
+  if(rec){rec.stop();return}
+  dr.msg="";const tok=dr.tok;
+  if(startRec("drill",t=>{const e=$("dLive");if(e)e.textContent=t},(text,err)=>{if(tok!==dr.tok)return;if(text)drAnswer(text);else{dr.msg=micMsg(err||"no-speech");renderDrill()}}))renderDrill();
+}
+$("drill").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.say!=null){if(dr.stage===1&&dr.playing){dr.tok++;dr.playing=false;dr.idx=-1;renderDrill()}return} /* 소리는 아래 공통 처리에서 낸다 */
+  const d=b.dataset.d;if(!d)return;
+  if(d==="stage"){drClear(+b.dataset.n);renderDrill()}
+  else if(d==="play")drPlayAll();
+  else if(d==="stop"){drClear(1);renderDrill()}
+  else if(d==="start"||d==="again"){drClear(dr.stage);dr.idx=0;drStep()}
+  else if(d==="mic")drMic();
+  else if(d==="hint"){dr.hint=true;renderDrill()}
+  else if(d==="model"){const x=drLines()[dr.idx];if(x)speak(x.ja)}
+  else if(d==="skip"||d==="next")drNext();
+  else if(d==="themNext"){dr.idx++;stopSpeak();drStep()}
+  else if(d==="swap"){dr.swap=!dr.swap;drClear(dr.stage);renderDrill()}
+  else if(d==="swap2"){dr.swap=!dr.swap;drClear(2);renderDrill()}
+  else if(d==="scene")go((st.cur+1)%NSC);
+});
+$("drill").addEventListener("submit",e=>{e.preventDefault();const i=$("dInp");if(i){const v=i.value;i.value="";drAnswer(v)}});
+$("tabChat").onclick=()=>{drClear();view.tab="chat";all()};
+$("tabDrill").onclick=()=>{if(rec)rec.abort();drClear();view.tab="drill";all()};
+
+/* ---------- settings ---------- */
+function openSet(){
+  $("mP").checked=cfg.mode!=="ai";$("mA").checked=cfg.mode==="ai";
+  $("key").value=cfg.key||"";$("model").value=cfg.model||DEFAULT_MODEL;
+  $("rate").value=cfg.rate;$("rateV").textContent="x"+(+cfg.rate).toFixed(2);
+  loadVoices();$("keyFld").style.opacity=$("mA").checked?1:.55;
+  $("setDlg").classList.add("open");
+}
+function saveSet(){
+  const mode=$("mA").checked?"ai":"practice",changed=mode!==cfg.mode;
+  cfg={mode,key:$("key").value.trim(),model:$("model").value.trim()||DEFAULT_MODEL,voice:$("voice").value,rate:+$("rate").value};
+  store.set("tww-cfg",cfg);$("setDlg").classList.remove("open");
+  if(changed||st.mode!==cfg.mode)go(st.cur);else all();
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.say!=null){speak(b.dataset.say);return}
+  if(b.dataset.i!=null){go(+b.dataset.i);return}
+  if(b.dataset.rep!=null){
+    const i=+b.dataset.rep,cur=st.cur,p=SC[cur].ph[i];
+    startRec("ph"+i,()=>{},(text,err)=>{
+      if(!text){const m=micMsg(err||"no-speech");tell(m);return}
+      (phScore[cur]=phScore[cur]||{})[i]=pct(sim(text,p));save();renderSide();
+      tell(`"${text}" → ${pct(sim(text,p))}% 일치`);
+    });return;
+  }
+  if(b.dataset.h!=null){if(view.v){speak(b.dataset.h);return}$("inp").value=b.dataset.h;$("inp").focus();return}
+  if(b.dataset.del!=null){notes.splice(+b.dataset.del,1);all();return}
+  if(b.dataset.note!=null){const f=JSON.parse($("rep").dataset.fixes||"[]")[+b.dataset.note];if(f){notes.unshift({ja:f.better,kana:f.kana,why:f.why});b.textContent="저장됨";b.disabled=true;all()}return}
+  if(b.id==="openExt"){window.jtInApp.open();return}
+  if(b.id==="copyUrl"){copyUrl();return}
+  if(b.id==="goNext")go((st.cur+1)%NSC);
+  else if(b.id==="again")go(st.cur);
+  else if(b.id==="close")$("dlg").classList.remove("open");
+});
+$("form").addEventListener("submit",e=>{e.preventDefault();const v=$("inp").value;$("inp").value="";answer(v)});
+$("bigMic").onclick=()=>{
+  if(rec){rec.stop();return}
+  if(st.mode==="ai"&&!cfg.key){openSet();return}
+  $("live").textContent="";
+  startRec("talk",t=>{$("live").textContent=t},(text,err)=>{if(text){$("live").textContent=text;answer(text)}else tell(micMsg(err||"no-speech"))});
+};
+$("mic").onclick=()=>{const base=$("inp").value.trim();startRec("type",t=>{$("inp").value=(base+" "+t).trim()},(text,err)=>{if(!text&&err)tell(micMsg(err))})};
+$("hintBtn").onclick=()=>{
+  if(st.mode==="practice"&&!st.ended)st.hints=cands(SC[st.cur].turns[st.step]).map(x=>({ja:x[0],kana:x[1],ko:x[2]}));
+  else if(!st.hints.length){const said=st.log.filter(m=>m.who==="me").map(m=>m.ja);st.hints=SC[st.cur].ph.filter(p=>!said.includes(p[0])).slice(0,4).map(p=>({ja:p[0],kana:p[1],ko:p[2]}))}
+  renderHints(true);
+};
+$("skip").onclick=skip;
+$("finish").onclick=finish;
+$("reset").onclick=()=>go(st.cur);
+$("tR").onclick=()=>{view.r=!view.r;renderLog();save()};
+$("tT").onclick=()=>{view.t=!view.t;renderLog();save()};
+$("tV").onclick=()=>{view.v=!view.v;renderLog();save();if(view.v){const a=[...st.log].reverse().find(m=>m.who==="ai");if(a)speak(a.ja)}};
+$("toType").onclick=()=>{view.v=false;renderLog();save();$("inp").focus()};
+$("openSet").onclick=openSet;$("saveSet").onclick=saveSet;
+$("closeSet").onclick=()=>$("setDlg").classList.remove("open");
+$("clearKey").onclick=()=>{$("key").value="";cfg.key="";store.set("tww-cfg",cfg);all()};
+$("testVoice").onclick=()=>{cfg.voice=$("voice").value;cfg.rate=+$("rate").value;speak("你好，歡迎來台灣。");setTimeout(renderDiag,1500)};
+$("rate").oninput=()=>{$("rateV").textContent="x"+(+$("rate").value).toFixed(2)};
+$("mA").onchange=$("mP").onchange=()=>{$("keyFld").style.opacity=$("mA").checked?1:.55};
+for(const d of ["dlg","setDlg"])$(d).addEventListener("click",e=>{if(e.target.id===d)$(d).classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("dlg").classList.remove("open");$("setDlg").classList.remove("open")}});
+
+/* ---------- install as app (PWA) ---------- */
+let installEvt=null;
+const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+function renderInstall(){const ia=window.jtInApp||{};$("installBtn").hidden=isStandalone()||!!ia.inApp||!(installEvt||IS_IOS)}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;renderInstall()});
+window.addEventListener("appinstalled",()=>{installEvt=null;renderInstall();tell("앱이 설치됐어요. 홈 화면의 '대만 회화' 아이콘으로 열 수 있어요.")});
+$("installBtn").onclick=async()=>{
+  if(installEvt){const e=installEvt;installEvt=null;try{await e.prompt();await e.userChoice}catch(err){}renderInstall();return}
+  $("rep").innerHTML=`<h2>아이폰에 앱으로 설치하기</h2><ol><li>사파리 화면 아래(또는 위)의 <b>공유 버튼</b>(네모에서 화살표가 나오는 모양)을 누릅니다.</li><li>목록을 내려 <b>홈 화면에 추가</b>를 누릅니다.</li><li>오른쪽 위 <b>추가</b>를 누르면 홈 화면에 '대만 회화' 아이콘이 생깁니다.</li></ol><p class="tip" style="text-align:left">크롬 앱에서 열었다면 주소창 오른쪽의 공유 버튼에서 같은 메뉴를 찾을 수 있어요.</p><div class="row"><button class="btn" id="close" type="button">확인</button></div>`;
+  $("dlg").classList.add("open");
+};
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+/* ---------- boot ---------- */
+st=store.get("tww-state",null);
+if(!st||typeof st.cur!=="number"||!SC[st.cur]||!Array.isArray(st.log)||st.mode!==cfg.mode||!Array.isArray(st.res))st=fresh(0);
+if(TTS){
+  loadVoices();speechSynthesis.onvoiceschanged=loadVoices;
+  /* 안드로이드 크롬은 목소리 목록이 늦게 오거나 voiceschanged가 안 올 때가 있어 몇 번 다시 읽는다 */
+  let tries=0;const vt=setInterval(()=>{if(voices.length||++tries>10){clearInterval(vt);return}loadVoices()},500);
+  document.addEventListener("pointerdown",unlockTTS,{capture:true});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stopSpeak()});
+}
+all();
+renderInstall();
+}
+</script>
+</body>
+</html>

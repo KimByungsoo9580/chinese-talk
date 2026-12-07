@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "대만 여행 중국어 회화",
+  "short_name": "대만 회화",
+  "description": "인사부터 야시장·버블티까지, 대만 여행에서 만나는 11개 장면을 중국어(대만 화어)로 듣고 말하며 연습하는 앱",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0f2f4a",
+  "categories": ["education", "travel"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
