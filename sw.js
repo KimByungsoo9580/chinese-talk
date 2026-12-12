@@ -1,14 +1,17 @@
 /* 대만 여행 중국어 회화 - 서비스 워커
    - 앱 화면(index.html)은 인터넷이 되면 항상 새 버전을 받고, 끊기면 저장해 둔 버전으로 연다.
+     여행지에서 신호가 약해 응답이 늦으면 3.5초만 기다리고 저장본을 먼저 보여 준다(새 버전은 뒤에서 받아 둔다).
    - 아이콘 등 고정 파일과 글꼴은 저장해 두고 쓴다.
    - AI 대화(api.anthropic.com) 요청은 건드리지 않는다. */
-const VERSION = "tw-v1";
+const VERSION = "tw-v2";
+const NAV_TIMEOUT = 3500;
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
+  "./icons/icon-maskable-192.png",
   "./icons/icon-maskable-512.png",
   "./icons/apple-touch-icon.png"
 ];
@@ -46,11 +49,21 @@ self.addEventListener("fetch", (e) => {
 
   // 앱 화면: 인터넷 우선, 실패하면 저장본
   if (req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith(".html")) {
-    e.respondWith(
-      fetch(req)
-        .then((res) => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); } return res; })
-        .catch(async () => (await caches.match(req)) || (await caches.match("./index.html")) || (await caches.match("./")))
-    );
+    const cached = async () =>
+      (await caches.match(req, { ignoreSearch: true })) || (await caches.match("./index.html")) || (await caches.match("./"));
+    const net = fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); }
+      return res;
+    });
+    e.waitUntil(net.catch(() => {}));
+    e.respondWith(new Promise((resolve) => {
+      let done = false;
+      const give = (r) => { if (!done && r) { done = true; resolve(r); } };
+      // 늦으면 저장본을 먼저 (저장본이 없으면 계속 인터넷을 기다린다)
+      const t = setTimeout(async () => give(await cached()), NAV_TIMEOUT);
+      net.then((res) => { clearTimeout(t); give(res); })
+        .catch(async () => { clearTimeout(t); give((await cached()) || Response.error()); });
+    }));
     return;
   }
 

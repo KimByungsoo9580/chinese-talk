@@ -2,7 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="light dark">
 <title>대만 여행 중국어 회화</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f2f4a">
@@ -48,10 +49,14 @@
    COLOUR white ground, harbour ink #0f2f4a, lantern red #e23b2e, warm tea panels; night #0b1a28
    TYPE Noto Serif TC for titles + Noto Sans KR / TC for text and Chinese lines
    LAYOUT title row, full-width route band, then chat (wide) + mission/phrase panel; phone stacks route, chat, panel */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a28);--ink:light-dark(#0f2f4a,#eef3f8);--soft:light-dark(#5b6b7c,#9fb0c2);--red:light-dark(#e23b2e,#ff6b5c);--pan:light-dark(#fff3df,#16283b);--line:light-dark(#e6e1d6,#2a3f55);--me:light-dark(#0f2f4a,#2a5a85);--ok:light-dark(#1c8a5a,#4fd197)}
+:root{color-scheme:light;--bg:#ffffff;--ink:#0f2f4a;--soft:#5b6b7c;--red:#e23b2e;--pan:#fff3df;--line:#e6e1d6;--me:#0f2f4a;--ok:#1c8a5a}
+/* light-dark()를 모르는 옛 브라우저(구버전 삼성 인터넷 등)는 위의 밝은 색만 쓰고, 아는 브라우저는 다크 모드도 따른다 */
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a28);--ink:light-dark(#0f2f4a,#eef3f8);--soft:light-dark(#5b6b7c,#9fb0c2);--red:light-dark(#e23b2e,#ff6b5c);--pan:light-dark(#fff3df,#16283b);--line:light-dark(#e6e1d6,#2a3f55);--me:light-dark(#0f2f4a,#2a5a85);--ok:light-dark(#1c8a5a,#4fd197)}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{padding-bottom:env(safe-area-inset-bottom);background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Noto Sans TC","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,select,label,.st{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Noto Sans TC","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
 .ja{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
 header{padding:28px 0 8px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
@@ -143,9 +148,9 @@ aside{display:flex;flex-direction:column;gap:16px}
 .note .t{font-size:17px}.note .r,.note .w{font-size:13px;color:var(--soft)}
 .note .x{float:right;border:0;background:none;color:var(--soft);cursor:pointer;font-size:13px;min-height:32px}
 .empty{color:var(--soft);font-size:15px}
-.dlg{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:none;place-items:center;padding:16px;z-index:9}
+.dlg{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:none;place-items:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));z-index:9}
 .dlg.open{display:grid}
-.box{background:var(--bg);color:var(--ink);border-radius:20px;max-width:640px;width:100%;max-height:90vh;overflow-y:auto;padding:24px}
+.box{background:var(--bg);color:var(--ink);border-radius:20px;max-width:640px;width:100%;max-height:90vh;max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;padding:24px}
 .box h2{margin:0 0 8px;font:700 26px "Noto Serif TC","Noto Sans KR"}
 .box h3{margin:18px 0 6px;font-size:17px}
 .score{display:flex;align-items:baseline;gap:10px;margin:8px 0 6px}
@@ -185,6 +190,9 @@ aside{display:flex;flex-direction:column;gap:16px}
 @media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.log{max-height:60vh;max-height:60dvh;min-height:260px}.chat{min-height:0}}
 @media(max-width:600px){.dsteps,.dctl{padding-left:12px;padding-right:12px}.dhelp{margin-left:12px;margin-right:12px}.dsteps button b{font-size:14px}}
 @media(max-width:600px){.track{grid-template-columns:repeat(11,84px);min-width:924px}.msg{max-width:94%}.msg .t{font-size:18px}.chead{padding:12px 14px}.log,.hints,.bar,.foot{padding-left:12px;padding-right:12px}}
+/* 손가락으로 누르는 화면: 작은 버튼을 키우고, 글자 크기를 키운 폰에서도 버튼 글자가 넘치지 않게 줄바꿈을 허용 */
+@media(pointer:coarse){.say{width:40px;height:40px;font-size:14px}.linkbtn{min-height:44px}}
+@media(max-width:600px){.btn{white-space:normal;text-wrap:balance}.box{padding:20px 16px}}
 @media(prefers-reduced-motion:reduce){.dot{transition:none}.big.on{animation:none}}
 </style>
 </head>
@@ -456,22 +464,33 @@ const NO_JA_HELP=IS_ANDROID?"휴대폰에 중국어(대만) 음성 데이터가 
   :"중국어 목소리가 없어요. Windows 설정 > 시간 및 언어 > 음성 > 음성 추가에서 중국어(번체, 대만)를 설치하거나 크롬을 사용해 주세요.";
 let allVoices=[],curU=null,ttsState="대기",ttsErr="",lastRecEnd=0,unlocked=false;
 /* 대만(zh-TW) 목소리를 먼저, 그다음 표준 중국어, 광둥어는 맨 뒤 */
-const tw=v=>(/TW|Hant|臺灣|台灣|Taiwan/i.test(v.lang+v.name)?3:/HK|yue|Cantonese|粵/i.test(v.lang+v.name)?0:/CN|Hans|cmn/i.test(v.lang)?2:1);
+/* 삼성 인터넷 등 일부 안드로이드 브라우저는 lang을 "zh_TW"처럼 밑줄로 준다 */
+const bcp=l=>String(l||"").replace(/_/g,"-");
+const tw=v=>{const s=bcp(v.lang)+" "+v.name;return /TW|Hant|臺灣|台灣|Taiwan/i.test(s)?3:/HK|yue|Cantonese|粵|廣東/i.test(s)?0:/CN|Hans|cmn|Mandarin|普通话/i.test(s)?2:1};
+const TWK=["광둥어","중국어","중국 표준어","대만"];
+/* 이번에 열어 둔 동안 재생에 실패한 목소리. 다음부터는 건너뛰고 다른 목소리로 읽는다. */
+const badVoices=new Set();
 function loadVoices(){
   if(!TTS)return;
   allVoices=speechSynthesis.getVoices();
   voices=allVoices.filter(v=>/^(zh|cmn)([-_]|$)/i.test(v.lang)).sort((a,b)=>tw(b)-tw(a));
-  $("voice").innerHTML=voices.length?voices.map(v=>`<option value="${esc(v.name)}">${esc(v.name)}${v.localService?"":" (온라인)"}</option>`).join(""):`<option value="">중국어 목소리 없음</option>`;
+  $("voice").innerHTML=voices.length?voices.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} · ${TWK[tw(v)]}${v.localService?"":" · 온라인 전용"}</option>`).join(""):`<option value="">중국어 목소리 없음</option>`;
   const v=pickVoice();if(v)$("voice").value=v.name;
   renderDiag();renderWarn();renderLog();
 }
+/* 고른 목소리 → 대만(Google 우선) → 표준 중국어(Google 우선) → 광둥어가 아닌 아무 중국어 → 아무거나.
+   인터넷이 끊겼으면 기기에 내려받은 목소리(localService)를 먼저 쓴다. 실패했던 목소리는 건너뛴다. */
 function pickVoice(){
-  return voices.find(v=>v.name===cfg.voice)||voices.find(v=>tw(v)===3&&/google/i.test(v.name))||voices.find(v=>tw(v)===3)||voices.find(v=>tw(v)===2&&/google/i.test(v.name))||voices[0]||null;
+  const ok=voices.filter(v=>!badVoices.has(v.name)),off=navigator.onLine===false;
+  const loc=ok.filter(v=>v.localService),pool=off&&loc.length?loc:ok;
+  const mine=pool.find(v=>v.name===cfg.voice);if(mine)return mine;
+  const g=v=>/google/i.test(v.name);
+  return pool.find(v=>tw(v)===3&&g(v))||pool.find(v=>tw(v)===3)||pool.find(v=>tw(v)===2&&g(v))||pool.find(v=>tw(v)===2)||pool.find(v=>tw(v)>0)||pool[0]||null;
 }
 function renderDiag(){
   const v=pickVoice();
   $("voiceNote").textContent=(voices.length?"Google 國語(臺灣)처럼 대만 목소리를 고르면 가장 자연스러워요. ":NO_JA_HELP+" ")+
-    `[진단] 전체 목소리 ${allVoices.length}개 · 중국어 ${voices.length}개 · 사용: ${v?v.name+" ("+v.lang+")":"없음(기기 기본 목소리)"} · 상태: ${ttsState}${ttsErr?" · 마지막 오류: "+ttsErr:""}`;
+    `[진단] 전체 목소리 ${allVoices.length}개 · 중국어 ${voices.length}개 · 사용: ${v?v.name+" ("+bcp(v.lang)+")":"없음(기기 기본 목소리)"} · 상태: ${ttsState}${ttsErr?" · 마지막 오류: "+ttsErr:""}`;
 }
 /* 휴대폰 브라우저는 첫 터치 전에는 소리를 막으므로, 첫 터치 때 무음으로 한 번 재생해 둔다 */
 function unlockTTS(){
@@ -482,15 +501,19 @@ function speak(text,onEnd){
   /* onEnd: 다 읽은 뒤(또는 실패 시) 한 번 부른다. 안드로이드에서 끝 신호가 안 올 때를 대비해 예상 시간 뒤에도 부른다. */
   let fired=false,ft=0;const fire=()=>{if(fired)return;fired=true;clearTimeout(ft);if(onEnd)onEnd()};
   if(!TTS||!text){if(onEnd)setTimeout(fire,600);return}
-  const run=()=>{
+  const run=(retry)=>{
     try{
       const u=new SpeechSynthesisUtterance(text);
-      u.lang=(pickVoice()||{}).lang||"zh-TW";u.rate=+cfg.rate||0.85;u.volume=1;
-      const v=pickVoice();if(v)u.voice=v;
+      const v=pickVoice();
+      u.lang=v?bcp(v.lang):"zh-TW";u.rate=+cfg.rate||0.85;u.volume=1;
+      if(v)u.voice=v;
       u.onstart=()=>{ttsState="재생 중";ttsErr="";renderDiag()};
       u.onend=()=>{ttsState="재생 완료";renderDiag();fire()};
       u.onerror=e=>{
         if(e.error==="interrupted"||e.error==="canceled"){fired=true;clearTimeout(ft);return}
+        /* 고른 목소리가 안 나오면(온라인 전용 목소리인데 인터넷이 끊김, 음성 데이터가 지워짐 등)
+           그 목소리를 빼고 다음 후보로 한 번 더 읽는다 */
+        if(!retry&&v&&e.error!=="not-allowed"){badVoices.add(v.name);clearTimeout(ft);ttsErr=e.error||"";setTimeout(()=>run(true),150);return}
         setTimeout(fire,300);
         ttsState="실패";ttsErr=e.error||"알 수 없음";renderDiag();
         tell(e.error==="not-allowed"?"소리 재생이 막혔어요. 화면을 한 번 누른 뒤 ▶를 다시 눌러 주세요.":e.error==="synthesis-unavailable"||e.error==="language-unavailable"||e.error==="voice-unavailable"?"중국어 음성을 쓸 수 없어요. 설정 화면의 안내를 확인해 주세요.":"음성 재생 오류("+ttsErr+"). ▶를 다시 눌러 주세요.");
@@ -520,6 +543,10 @@ function listen(onText,onDone){
   r.start();rec=r;
 }
 function micMsg(err){
+  const m=micMsg0(err);
+  return m&&err!=="no-speech"&&/SamsungBrowser/i.test(navigator.userAgent)?m+" 삼성 인터넷에서 계속 안 되면 크롬에서 열어 주세요.":m;
+}
+function micMsg0(err){
   return err==="not-allowed"||err==="service-not-allowed"?"마이크가 막혀 있어요. 주소창 왼쪽 아이콘에서 마이크를 허용해 주세요. (파일을 직접 열었다면 start.bat으로 실행해 주세요)"
    :err==="no-speech"?"소리가 들리지 않았어요. 다시 눌러 말해 주세요."
    :err==="audio-capture"?"마이크를 찾지 못했어요. 마이크 연결을 확인해 주세요."
@@ -566,6 +593,7 @@ function renderWarn(){
   if(location.protocol==="file:")w.push("파일을 직접 열었어요. 마이크가 막히거나 매번 허용을 물을 수 있어요. 같은 폴더의 start.bat으로 실행하는 것을 권장해요.");
   if(!SR&&!ia.inApp)w.push("이 브라우저는 음성 인식(말하기)을 지원하지 않아요. 크롬이나 엣지에서 열어 주세요. 키보드 입력과 듣기는 사용할 수 있어요.");
   if(TTS&&allVoices.length&&!voices.length)w.push(NO_JA_HELP);
+  if(navigator.onLine===false)w.push("인터넷이 끊겨 있어요. 대본 보기와 휴대폰에 내려받은 목소리로 듣기는 되지만, 말하기 채점(음성 인식)과 AI 대화는 인터넷이 다시 연결돼야 해요.");
   if(!TTS)w.push("이 브라우저는 읽어 주기(음성 출력)를 지원하지 않아요. 크롬이나 사파리에서 열어 주세요.");
   if(cfg.mode==="ai"&&!cfg.key)w.push("AI 자유 대화 모드에는 API 키가 필요해요. 설정에서 키를 넣거나 연습 모드로 바꿔 주세요.");
   const keep=$("copyMsg")?$("copyMsg").textContent:"";
@@ -933,15 +961,34 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("dlg").classList.
 /* ---------- install as app (PWA) ---------- */
 let installEvt=null;
 const isStandalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
-function renderInstall(){const ia=window.jtInApp||{};$("installBtn").hidden=isStandalone()||!!ia.inApp||!(installEvt||IS_IOS)}
+/* 크롬은 설치 신호(beforeinstallprompt)를 주지만, 삼성 인터넷이나 이미 한 번 닫은 경우엔 안 올 수 있다.
+   안드로이드에서 몇 초 기다려도 신호가 없으면 직접 설치하는 방법을 보여 주는 버튼을 띄운다. */
+const IS_SAMSUNG=/SamsungBrowser/i.test(navigator.userAgent);
+let installWaited=false;setTimeout(()=>{installWaited=true;renderInstall()},4000);
+function renderInstall(){const ia=window.jtInApp||{};$("installBtn").hidden=isStandalone()||!!ia.inApp||!(installEvt||IS_IOS||(IS_ANDROID&&installWaited))}
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;renderInstall()});
 window.addEventListener("appinstalled",()=>{installEvt=null;renderInstall();tell("앱이 설치됐어요. 홈 화면의 '대만 회화' 아이콘으로 열 수 있어요.")});
 $("installBtn").onclick=async()=>{
   if(installEvt){const e=installEvt;installEvt=null;try{await e.prompt();await e.userChoice}catch(err){}renderInstall();return}
+  if(IS_ANDROID){
+    $("rep").innerHTML=IS_SAMSUNG
+      ?`<h2>삼성 인터넷에서 앱으로 설치하기</h2><ol><li>주소창 오른쪽에 <b>설치(↓ 또는 ＋) 아이콘</b>이 보이면 누르고 <b>설치</b>를 누릅니다.</li><li>아이콘이 없으면 화면 아래 <b>메뉴(≡)</b> → <b>현재 페이지 추가</b> → <b>홈 화면</b>을 누릅니다.</li><li>홈 화면에 '대만 회화' 아이콘이 생기면 그걸로 여세요.</li></ol><p class="tip" style="text-align:left">삼성 인터넷에서는 말하기(음성 인식)가 잘 안 될 수 있어요. 말하기가 안 되면 크롬에서 열어 설치하는 걸 권장해요.</p><div class="row"><button class="btn" id="close" type="button">확인</button></div>`
+      :`<h2>갤럭시(크롬)에서 앱으로 설치하기</h2><ol><li>오른쪽 위 <b>⋮</b> 메뉴를 누릅니다.</li><li><b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)를 누르고 <b>설치</b>를 고릅니다.</li><li>홈 화면에 '대만 회화' 아이콘이 생기면 그걸로 여세요.</li></ol><div class="row"><button class="btn" id="close" type="button">확인</button></div>`;
+    $("dlg").classList.add("open");return;
+  }
   $("rep").innerHTML=`<h2>아이폰에 앱으로 설치하기</h2><ol><li>사파리 화면 아래(또는 위)의 <b>공유 버튼</b>(네모에서 화살표가 나오는 모양)을 누릅니다.</li><li>목록을 내려 <b>홈 화면에 추가</b>를 누릅니다.</li><li>오른쪽 위 <b>추가</b>를 누르면 홈 화면에 '대만 회화' 아이콘이 생깁니다.</li></ol><p class="tip" style="text-align:left">크롬 앱에서 열었다면 주소창 오른쪽의 공유 버튼에서 같은 메뉴를 찾을 수 있어요.</p><div class="row"><button class="btn" id="close" type="button">확인</button></div>`;
   $("dlg").classList.add("open");
 };
-if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  /* 처음 연 날에는 서비스 워커가 화면을 잡기 전에 글꼴을 받아 버려 저장이 안 된다.
+     서비스 워커가 화면을 잡으면 이미 받은 글꼴을 한 번 더 요청해 오프라인용으로 저장해 둔다. */
+  const firstVisit=!navigator.serviceWorker.controller;
+  if(firstVisit)navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    const warm=()=>{for(const r of performance.getEntriesByType("resource")){if(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(r.name))fetch(r.name,{mode:/gstatic/.test(r.name)?"cors":"no-cors"}).catch(()=>{})}};
+    (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(warm);
+  },{once:true});
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
 
 /* ---------- boot ---------- */
 st=store.get("tww-state",null);
@@ -953,6 +1000,8 @@ if(TTS){
   document.addEventListener("pointerdown",unlockTTS,{capture:true});
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stopSpeak()});
 }
+/* 인터넷이 끊기거나 다시 연결되면 안내와 목소리 선택(기기 목소리 우선)을 다시 맞춘다 */
+for(const ev of ["online","offline"])window.addEventListener(ev,()=>{if(TTS)loadVoices();else renderWarn()});
 all();
 renderInstall();
 }
